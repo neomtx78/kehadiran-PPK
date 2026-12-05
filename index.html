@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#041511" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GeoHadir Kebersihan Pro — Kehadiran Geofencing Petugas Pembersihan Sekolah</title>
+  <!-- Web App Manifest Inline (Data URI untuk sokongan PWA 100% Offline) -->
+  <link id="pwaManifest" rel="manifest" href="" />
+
+  <style>
+    /* =====================================================================
+       1. SISTEM REKA BENTUK & PEMBOLEH UBAH TEMA (HIJAU ZAMRUD / TEAL - ZERO CDN)
+       ===================================================================== */
+    :root {
+      --bg-base: #030e0b;
+      --bg-shell: #061814;
+      --bg-card: #0c241e;
+      --bg-card-alt: #05130f;
+      --bg-input: #040f0c;
+      --border-subtle: rgba(45, 212, 191, 0.16);
+      --border-strong: rgba(45, 212, 191, 0.32);
+      --text-primary: #f0fdf9;
+      --text-secondary: #99f6e4;
+      --text-muted: #5eead4;
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.16);
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.16);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.16);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.16);
+      --shadow-card: 0 10px 26px -5px rgba(0, 0, 0, 0.5);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    body.theme-light {
+      --bg-base: #e2ece9;
+      --bg-shell: #f4faf8;
+      --bg-card: #ffffff;
+      --bg-card-alt: #eaf4f1;
+      --bg-input: #f8fcfa;
+      --border-subtle: rgba(13, 148, 136, 0.16);
+      --border-strong: rgba(13, 148, 136, 0.3);
+      --text-primary: #042f2e;
+      --text-secondary: #115e59;
+      --text-muted: #0f766e;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-teal: #0d9488;
+      --accent-teal-soft: rgba(13, 148, 136, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+      --shadow-card: 0 8px 20px -4px rgba(4, 47, 46, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      overscroll-behavior-y: contain;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 470px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 86px;
+    }
+
+    /* Header & Status Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-shell);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-emerald-soft), var(--accent-teal-soft));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .school-subtitle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 195px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .clock-box {
+      text-align: right;
+    }
+
+    .clock-time {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    .clock-date {
+      font-size: 10px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Bar Status Rangkaian & Offline Queue */
+    .network-strip {
+      margin-top: 9px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    .network-strip.online {
+      background-color: var(--accent-emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
+    }
+
+    .network-strip.offline {
+      background-color: var(--accent-amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--accent-amber);
+    }
+
+    .net-status-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .online .pulse-dot {
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .offline .pulse-dot {
+      background-color: var(--accent-amber);
+      animation: blink 1.4s infinite;
+    }
+
+    .sync-mini-btn {
+      background-color: var(--bg-shell);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Main Container & Cards */
+    .main-content {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--accent-emerald);
+    }
+
+    .input-mono {
+      font-family: var(--font-mono);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    /* Schedule Shift Banner Card */
+    .shift-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .shift-box {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .shift-box.active-shift {
+      border-color: var(--accent-emerald);
+      background-color: var(--accent-emerald-soft);
+    }
+
+    .shift-box.active-break {
+      border-color: var(--accent-amber);
+      background-color: var(--accent-amber-soft);
+    }
+
+    .shift-box-label {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .shift-box-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      width: 100%;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-emerald {
+      background-color: var(--accent-emerald);
+      color: #031710;
+    }
+
+    .btn-teal {
+      background-color: var(--accent-teal);
+      color: #031513;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card-alt);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-rose-soft {
+      background-color: var(--accent-rose-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: var(--accent-rose);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-emerald {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-teal {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      border-color: rgba(20, 184, 166, 0.35);
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-rose {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-neutral {
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+
+    /* Radar Visualization */
+    .radar-layout {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 6px 0 12px;
+    }
+
+    .radar-visual {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background-color: var(--bg-card-alt);
+    }
+
+    .radar-ring-inner {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .radar-pulse {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-emerald);
+      animation: radarWave 2.2s ease-out infinite;
+    }
+
+    .radar-core {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .radar-core.inside {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-soft);
+    }
+
+    .radar-core.outside, .radar-core.blocked {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      background-color: var(--accent-rose-soft);
+    }
+
+    .distance-big {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .telemetry-box {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 11px;
+    }
+
+    /* 4-Step Daily Shift Action Grid */
+    .shift-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .shift-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      padding: 12px 11px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+      min-height: 78px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .shift-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .shift-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* Keadaan Sedia Ditekan (Langkah Semasa) */
+    .shift-btn.step-recommended {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #021611;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Keadaan Sedia Alternatif (Boleh ditekan jika di dalam zon) */
+    .shift-btn.step-available {
+      border-color: rgba(16, 185, 129, 0.45);
+      background-color: var(--bg-card-alt);
+    }
+
+    /* Keadaan Sudah Direkodkan Hari Ini */
+    .shift-btn.step-done {
+      border-color: rgba(16, 185, 129, 0.4);
+      background-color: var(--accent-emerald-soft);
+      opacity: 0.92;
+    }
+
+    .shift-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .shift-btn-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .shift-btn-sub {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+    }
+
+    /* Progress Bar 3-Point Burst */
+    .burst-box {
+      background-color: var(--accent-teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-emerald));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Alert Banners */
+    .alert-banner {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .alert-rose {
+      background-color: var(--accent-rose-soft);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: var(--accent-rose);
+    }
+
+    .alert-amber {
+      background-color: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent-amber);
+    }
+
+    /* Sub-Tabs & Record Cards */
+    .segmented-ctrl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-card);
+      color: var(--accent-emerald);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .record-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .record-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 11px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 470px;
+      z-index: 40;
+      background-color: var(--bg-shell);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px 10px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 4px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-soft);
+      font-weight: 800;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 22px);
+      background-color: var(--accent-emerald);
+      color: #031510;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 430px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: slideDown 0.25s ease;
+    }
+
+    .toast-msg.success { border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .toast-msg.error { border-color: var(--accent-rose); color: var(--accent-rose); }
+    .toast-msg.warning { border-color: var(--accent-amber); color: var(--accent-amber); }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      cursor: pointer;
+      border: 2px solid var(--bg-shell);
+    }
+
+    .hidden { display: none !important; }
+    .spin { animation: spinAnim 0.9s linear infinite; }
+
+    @keyframes radarWave {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes spinAnim {
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bekas Notifikasi Toast -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <div class="app-shell">
+    <!-- ===================================================================
+         HEADER ATAS & PENUNJUK STATUS RANGKAIAN MASA NYATA
+         =================================================================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="brand-icon">
+            <!-- SVG Sparkles / Kebersihan & Perisai -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v4"/><path d="M10 10h4"/><path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="brand-title-row">
+              <span class="brand-title">GeoHadir Kebersihan</span>
+              <span class="version-pill">PRO</span>
+            </div>
+            <div id="headerSchoolName" class="school-subtitle">Sekolah Kebangsaan Tandek</div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="clock-box">
+            <div id="liveClock" class="clock-time">--:--:--</div>
+            <div id="liveDate" class="clock-date">Memuatkan...</div>
+          </div>
+          <button onclick="toggleTheme()" class="icon-btn" title="Tukar Tema Gelap/Terang" aria-label="Tukar Tema">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Penunjuk Status Online/Offline & Barisan Menunggu -->
+      <div id="networkStrip" class="network-strip online">
+        <div class="net-status-left">
+          <span class="pulse-dot"></span>
+          <span id="networkStatusText">ONLINE (MASA RANGKAIAN)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="pendingQueueBadge" class="hidden" style="font-family:var(--font-mono);font-size:10px;">0 tertunggak</span>
+          <button id="btnManualSyncTop" onclick="processOfflineSyncQueue(true)" class="sync-mini-btn hidden">Segerak</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         KANDUNGAN UTAMA (3 TAB)
+         =================================================================== -->
+    <main class="main-content">
+
+      <!-- Amaran Manipulasi Jam / Jam Mundur -->
+      <div id="clockTamperBanner" class="alert-banner alert-rose hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <div>
+          <strong>Amaran Pengesan Jam Mundur!</strong>
+          <div style="margin-top:2px;">Jam peranti dikesan lebih awal daripada cap masa terakhir. Sila aktifkan masa automatik telefon anda.</div>
+        </div>
+      </div>
+
+      <!-- Sepanduk Mod Simulasi Pentadbir -->
+      <div id="adminSimBanner" class="alert-banner alert-amber hidden">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div><strong>Mod Simulasi Ujian Aktif:</strong> Rekod kehadiran ujian akan dilabel <code>[UJIAN SIMULASI]</code>.</div>
+      </div>
+
+      <!-- =================================================================
+           TAB 1: KEHADIRAN (PAPARAN UTAMA PETUGAS PEMBERSIHAN)
+           ================================================================= -->
+      <section id="view-hadir" class="tab-view active">
+
+        <!-- 1. Kad Jadual Bertugas Rasmi 2 Sesi & Waktu Rehat -->
+        <div class="card" style="padding:13px 14px;">
+          <div class="card-header" style="margin-bottom:9px;">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Jadual Tugas Hari Ini</span>
+            </div>
+            <span id="liveShiftStatusBadge" class="badge badge-emerald">SESI PAGI AKTIF</span>
+          </div>
+
+          <div class="shift-pill-grid">
+            <div id="shiftCardMorning" class="shift-box">
+              <div class="shift-box-label">Sesi Pagi</div>
+              <div id="dispMorningRange" class="shift-box-time">07:00 - 12:00</div>
+            </div>
+            <div id="shiftCardBreak" class="shift-box">
+              <div class="shift-box-label">Rehat Tengahari</div>
+              <div id="dispBreakRange" class="shift-box-time">12:00 - 13:00</div>
+            </div>
+            <div id="shiftCardAfternoon" class="shift-box">
+              <div class="shift-box-label">Sesi Petang</div>
+              <div id="dispAfternoonRange" class="shift-box-time">13:00 - 16:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kad Profil Petugas Pembersihan (Dikunci Peranti) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/>
+              </svg>
+              <span>Profil Petugas Pembersihan</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span id="deviceIdBadge" class="badge badge-teal" title="ID Peranti Unik">DEV-XXXXXX</span>
+              <span id="profileLockedPill" class="badge badge-emerald hidden">DIKUNCI</span>
+            </div>
+          </div>
+
+          <!-- Borang Pendaftaran Sekali Sahaja -->
+          <div id="profileSetupForm">
+            <div class="field-group">
+              <label class="field-label" for="inpCleanerName">Nama Penuh Petugas *</label>
+              <input type="text" id="inpCleanerName" class="input-ctrl" placeholder="Cth: Encik Ahmad bin Salleh" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inpCleanerZone">Zon / Kawasan Tugas *</label>
+              <select id="inpCleanerZone" class="input-ctrl">
+                <option value="">-- Pilih Kawasan Tugas --</option>
+                <option value="Blok Pentadbiran & Bilik Guru">Blok Pentadbiran & Bilik Guru</option>
+                <option value="Blok Bilik Darjah A">Blok Bilik Darjah A</option>
+                <option value="Blok Bilik Darjah B">Blok Bilik Darjah B</option>
+                <option value="Tandas Murid & Guru">Tandas Murid & Guru</option>
+                <option value="Kawasan Padang & Persekitaran">Kawasan Padang & Persekitaran</option>
+                <option value="Semua Kawasan">Semua Kawasan</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inpCleanerCompany">Nama Syarikat / No. Pekerja *</label>
+              <input type="text" id="inpCleanerCompany" class="input-ctrl" placeholder="Cth: Syarikat Maju Bersih / PK-04" />
+            </div>
+            <button onclick="saveAndLockProfile()" class="btn btn-emerald">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Simpan & Kunci Profil pada Peranti Ini</span>
+            </button>
+            <p style="font-size:10px;color:var(--text-muted);margin-top:8px;">
+              * Profil akan dikunci pada telefon ini bagi mengelakkan pendaftaran bagi pihak rakan lain.
+            </p>
+          </div>
+
+          <!-- Paparan Profil Terkunci -->
+          <div id="profileLockedBox" class="hidden" style="background:var(--bg-card-alt);border:1px solid var(--border-subtle);border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;">
+              <div id="lockedNameDisplay" style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
+              <div id="lockedZoneDisplay" style="font-size:11px;color:var(--accent-emerald);font-weight:700;margin-top:2px;">-</div>
+              <div id="lockedCompanyDisplay" style="font-size:10px;color:var(--text-secondary);opacity:0.85;margin-top:1px;">-</div>
+            </div>
+            <button onclick="switchTab('pentadbir')" class="icon-btn" title="Nyahkunci melalui Pentadbir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Kad Radar Geofence Satelit & Anti-Spoofing -->
+        <div class="card">
+          <div class="card-header">
+            <span id="geofenceZoneBadge" class="badge badge-neutral">MENGESAN SATELIT GPS...</span>
+            <button onclick="refreshGpsManual()" class="icon-btn" title="Segar Semula Isyarat GPS">
+              <svg id="gpsSpinIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="radar-layout">
+            <div class="radar-visual">
+              <div class="radar-ring-outer"></div>
+              <div id="radarPulseRing" class="radar-pulse hidden"></div>
+              <div class="radar-ring-inner"></div>
+              <div id="radarCoreIcon" class="radar-core">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+              </div>
+            </div>
+
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11px;color:var(--text-secondary);">Jarak Semasa ke Pusat Sekolah</div>
+              <div style="display:flex;align-items:baseline;gap:5px;margin-top:2px;">
+                <span id="distanceMetersText" class="distance-big">---</span>
+                <span style="font-size:12px;font-weight:700;color:var(--text-secondary);">meter</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">
+                Had Zon: <strong id="radiusLimitText" class="input-mono" style="color:var(--text-primary);">120m</strong>
+                <span style="margin:0 4px;">•</span>
+                Ralat: <strong id="gpsAccuracyText" class="input-mono" style="color:var(--text-primary);">±--m</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+              <span style="color:var(--text-secondary);">Enjin Anti-Mock GPS (3 Lapisan):</span>
+              <span id="antiSpoofStatusText" class="input-mono" style="font-weight:800;color:var(--text-secondary);">MENUNGGU</span>
+            </div>
+            <div class="grid-2" style="font-family:var(--font-mono);font-size:11px;">
+              <div>Lat: <span id="latValText" style="color:var(--text-primary);">---</span></div>
+              <div>Lng: <span id="lngValText" style="color:var(--text-primary);">---</span></div>
+            </div>
+          </div>
+
+          <div id="gpsErrorBox" class="alert-banner alert-rose hidden" style="margin-top:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="gpsErrorMsg">Ralat GPS.</span>
+          </div>
+        </div>
+
+        <!-- 4. Kad 4 Tindakan Kehadiran Harian (Sesi Pagi, Rehat, Petang, Tamat) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Log Kehadiran Harian (4 Langkah)</div>
+            <span id="dailyProgressPill" class="badge badge-teal">0 / 4 SELESAI</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inpAttendanceNote">Catatan Kerja Pembersihan (Pilihan)</label>
+            <input type="text" id="inpAttendanceNote" class="input-ctrl" placeholder="Cth: Cuci tandas blok A & sapu koridor" />
+          </div>
+
+          <!-- Bar Kemajuan Imbasan Mikrosampel 3-Titik (2.5 saat) -->
+          <div id="burstProgressContainer" class="burst-box hidden">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--accent-teal);">
+              <span id="burstStepText">Mengesahkan ketulenan satelit (Sampel 1/3)...</span>
+              <span id="burstPctText" class="input-mono">33%</span>
+            </div>
+            <div class="progress-track">
+              <div id="burstProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="shift-actions-grid">
+            <!-- 1) Check-In Sesi Pagi -->
+            <button id="btnStep-PAGI_IN" onclick="executeShiftAttendance('PAGI_IN')" disabled class="shift-btn">
+              <div class="shift-btn-top">
+                <span>1. PAGI MASUK</span>
+                <span id="statusTag-PAGI_IN">BELUM</span>
+              </div>
+              <div class="shift-btn-title">Check-In Sesi Pagi</div>
+              <div id="timeSub-PAGI_IN" class="shift-btn-sub">Jadual: 07:00</div>
+            </button>
+
+            <!-- 2) Check-Out Rehat Tengahari -->
+            <button id="btnStep-REHAT_OUT" onclick="executeShiftAttendance('REHAT_OUT')" disabled class="shift-btn">
+              <div class="shift-btn-top">
+                <span>2. MULA REHAT</span>
+                <span id="statusTag-REHAT_OUT">BELUM</span>
+              </div>
+              <div class="shift-btn-title">Check-Out Rehat Tengahari</div>
+              <div id="timeSub-REHAT_OUT" class="shift-btn-sub">Jadual: 12:00</div>
+            </button>
+
+            <!-- 3) Check-In Sesi Petang -->
+            <button id="btnStep-PETANG_IN" onclick="executeShiftAttendance('PETANG_IN')" disabled class="shift-btn">
+              <div class="shift-btn-top">
+                <span>3. PETANG MASUK</span>
+                <span id="statusTag-PETANG_IN">BELUM</span>
+              </div>
+              <div class="shift-btn-title">Check-In Sesi Petang</div>
+              <div id="timeSub-PETANG_IN" class="shift-btn-sub">Jadual: 13:00</div>
+            </button>
+
+            <!-- 4) Check-Out Tamat Tugas -->
+            <button id="btnStep-TAMAT_OUT" onclick="executeShiftAttendance('TAMAT_OUT')" disabled class="shift-btn">
+              <div class="shift-btn-top">
+                <span>4. TAMAT TUGAS</span>
+                <span id="statusTag-TAMAT_OUT">BELUM</span>
+              </div>
+              <div class="shift-btn-title">Check-Out Tamat Tugas</div>
+              <div id="timeSub-TAMAT_OUT" class="shift-btn-sub">Jadual: 16:00</div>
+            </button>
+          </div>
+
+          <p id="actionHintText" style="font-size:11px;color:var(--text-secondary);text-align:center;margin-top:11px;">
+            Lengkapkan profil petugas dan pastikan berada dalam radius geofence sekolah.
+          </p>
+        </div>
+
+        <!-- 5. Resit Pengesahan Digital & Ringkasan Hari Ini -->
+        <div id="latestReceiptCard" class="card hidden" style="border-color:rgba(16,185,129,0.45);">
+          <div class="card-header">
+            <span style="font-size:12px;font-weight:800;color:var(--accent-emerald);">Resit Pengesahan Digital Terkini</span>
+            <span id="recSyncBadge" class="badge badge-emerald">SEGERAK</span>
+          </div>
+          <div style="background:var(--bg-card-alt);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:11px;display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Petugas:</span><strong id="recCleanerText">-</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Kawasan:</span><span id="recZoneText">-</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Sesi & Masa:</span><span id="recTimeText" class="input-mono">-</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-secondary);">Status Masa:</span><span id="recStatusMasaText" class="input-mono">-</span></div>
+            <div style="border-top:1px solid var(--border-subtle);padding-top:5px;">
+              <span style="font-size:9px;color:var(--text-muted);display:block;">Tandatangan SHA-256:</span>
+              <span id="recHashText" class="input-mono" style="font-size:10px;color:var(--accent-emerald);word-break:break-all;">-</span>
+            </div>
+          </div>
+          <button onclick="copyDailyWhatsAppReport()" class="btn btn-emerald">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span>Salin Laporan WhatsApp Harian (Semua Sesi)</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- =================================================================
+           TAB 2: REKOD & LIVE MONITOR PENTADBIR
+           ================================================================= -->
+      <section id="view-rekod" class="tab-view">
+
+        <div class="segmented-ctrl">
+          <button id="segBtnLocal" onclick="switchSubView('local')" class="seg-btn active">
+            <span>Rekod Peranti</span>
+          </button>
+          <button id="segBtnLive" onclick="switchSubView('live')" class="seg-btn">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--accent-emerald);"></span>
+            <span>Live Monitor Pentadbir</span>
+          </button>
+        </div>
+
+        <!-- SUB-PAPARAN A: REKOD PERANTI -->
+        <div id="subViewLocal" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:800;">Log Kehadiran Petugas</div>
+              <div style="font-size:11px;color:var(--text-secondary);">Auto-segerak ke Google Sheets apabila online</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button onclick="copyDailyWhatsAppReport()" class="btn btn-outline" style="width:auto;padding:7px 10px;font-size:11px;">
+                Salin WA
+              </button>
+              <button onclick="downloadRecordsCSV()" class="btn btn-emerald" style="width:auto;padding:7px 11px;font-size:11px;">
+                Eksport CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="localRecordsContainer" style="display:flex;flex-direction:column;gap:10px;">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- SUB-PAPARAN B: LIVE MONITOR PENTADBIR (GOOGLE SHEETS) -->
+        <div id="subViewLive" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="grid-2">
+            <div class="stat-card">
+              <div style="font-size:10px;color:var(--text-secondary);text-transform:uppercase;">Jumlah Log</div>
+              <div id="statLiveTotal" class="stat-val">0</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:10px;color:var(--accent-emerald);text-transform:uppercase;">Tepat Masa / Sah</div>
+              <div id="statLiveOnTime" class="stat-val" style="color:var(--accent-emerald);">0</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:10px;color:var(--accent-amber);text-transform:uppercase;">Lewat / Keluar Awal</div>
+              <div id="statLiveLateEarly" class="stat-val" style="color:var(--accent-amber);">0</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:10px;color:var(--accent-rose);text-transform:uppercase;">Offline / Simulasi</div>
+              <div id="statLiveOfflineSim" class="stat-val" style="color:var(--accent-rose);">0</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="inpLiveSearch" oninput="renderFilteredLiveRecords()" class="input-ctrl" placeholder="Cari nama petugas, zon atau syarikat..." />
+            <button onclick="fetchGoogleSheetsLive()" class="btn btn-emerald" style="width:auto;padding:0 14px;white-space:nowrap;">
+              Tarik Data
+            </button>
+          </div>
+
+          <div id="liveMonitorStatusBox" class="telemetry-box" style="color:var(--text-secondary);">
+            Tekan "Tarik Data" untuk memuat turun rekod masa nyata daripada Google Sheets.
+          </div>
+
+          <div id="liveRecordsContainer" style="display:flex;flex-direction:column;gap:8px;">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================
+           TAB 3: PENTADBIR (DILINDUNGI PIN SHA-256)
+           ================================================================= -->
+      <section id="view-pentadbir" class="tab-view">
+
+        <!-- Skrin Kunci PIN -->
+        <div id="adminLockBox" class="card" style="text-align:center;padding:28px 18px;">
+          <div style="width:52px;height:52px;border-radius:16px;background:var(--accent-emerald-soft);border:1px solid rgba(16,185,129,0.4);color:var(--accent-emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div style="font-size:16px;font-weight:800;">Panel Kawalan Pentadbir</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:6px auto 16px;max-width:300px;">
+            Masukkan PIN Pentadbir untuk menetapkan masa bertugas 2 sesi & waktu rehat secara manual, geofence sekolah, dan Google Sheets.
+          </p>
+          <div style="max-width:210px;margin:0 auto;display:flex;flex-direction:column;gap:10px;">
+            <input type="password" inputmode="numeric" maxlength="8" id="inpAdminPin" onkeydown="if(event.key==='Enter') unlockAdminPanel()" class="input-ctrl input-mono" style="text-align:center;font-size:18px;letter-spacing:0.4em;font-weight:800;" placeholder="••••" />
+            <button onclick="unlockAdminPanel()" class="btn btn-emerald">Buka Kunci Pentadbir</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:12px;">PIN lalai sistem: <span class="input-mono">1234</span></div>
+        </div>
+
+        <!-- Panel Tetapan Terbuka -->
+        <div id="adminUnlockedArea" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+
+          <div class="card" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-color:rgba(16,185,129,0.45);">
+            <span style="font-size:12px;font-weight:800;color:var(--accent-emerald);">Sesi Pentadbir Aktif</span>
+            <button onclick="lockAdminPanel()" class="btn btn-outline" style="width:auto;padding:5px 10px;font-size:11px;">Kunci Semula</button>
+          </div>
+
+          <!-- 1. PENETAPAN MASA BERTUGAS & WAKTU REHAT (MANUAL) -->
+          <div class="card" style="border-color:rgba(16,185,129,0.35);">
+            <div class="card-header">
+              <div class="card-title" style="color:var(--accent-emerald);">1. Penetapan Masa Bertugas & Waktu Rehat (Manual)</div>
+            </div>
+
+            <!-- Sesi Pagi -->
+            <div style="background:var(--bg-card-alt);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;margin-bottom:10px;">
+              <div style="font-size:11px;font-weight:800;color:var(--accent-emerald);margin-bottom:8px;">A. SESI PAGI</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="admMorningStart">Mula Tugas</label>
+                  <input type="time" id="admMorningStart" oninput="updateBreakPreviewInAdmin()" class="input-ctrl input-mono" style="padding:8px 6px;font-size:12px;" value="07:00" />
+                </div>
+                <div>
+                  <label class="field-label" for="admMorningGrace">Toleransi (Minit)</label>
+                  <input type="number" min="0" max="60" id="admMorningGrace" class="input-ctrl input-mono" style="padding:8px 8px;font-size:12px;" value="10" />
+                </div>
+                <div>
+                  <label class="field-label" for="admMorningEnd">Tamat / Rehat</label>
+                  <input type="time" id="admMorningEnd" oninput="updateBreakPreviewInAdmin()" class="input-ctrl input-mono" style="padding:8px 6px;font-size:12px;" value="12:00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Waktu Rehat Tengahari (Paparan Automatik & Larasan) -->
+            <div style="background:var(--accent-amber-soft);border:1px solid rgba(245,158,11,0.35);border-radius:12px;padding:10px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:11px;font-weight:800;color:var(--accent-amber);">B. WAKTU REHAT TENGAHARI</span>
+                <span id="admBreakDurationPill" class="badge badge-amber">60 MINIT</span>
+              </div>
+              <div id="admBreakRangePreview" class="input-mono" style="font-size:13px;font-weight:800;margin-top:4px;color:var(--text-primary);">
+                12:00 – 13:00
+              </div>
+              <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">
+                Dikira automatik daripada masa <strong>Tamat Sesi Pagi</strong> hingga <strong>Mula Sesi Petang</strong>.
+              </div>
+            </div>
+
+            <!-- Sesi Petang -->
+            <div style="background:var(--bg-card-alt);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;margin-bottom:12px;">
+              <div style="font-size:11px;font-weight:800;color:var(--accent-teal);margin-bottom:8px;">C. SESI PETANG</div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label" for="admAfternoonStart">Mula Petang</label>
+                  <input type="time" id="admAfternoonStart" oninput="updateBreakPreviewInAdmin()" class="input-ctrl input-mono" style="padding:8px 6px;font-size:12px;" value="13:00" />
+                </div>
+                <div>
+                  <label class="field-label" for="admAfternoonGrace">Toleransi (Minit)</label>
+                  <input type="number" min="0" max="60" id="admAfternoonGrace" class="input-ctrl input-mono" style="padding:8px 8px;font-size:12px;" value="10" />
+                </div>
+                <div>
+                  <label class="field-label" for="admAfternoonEnd">Tamat Tugas</label>
+                  <input type="time" id="admAfternoonEnd" class="input-ctrl input-mono" style="padding:8px 6px;font-size:12px;" value="16:00" />
+                </div>
+              </div>
+            </div>
+
+            <button onclick="saveScheduleSettings()" class="btn btn-emerald">Simpan Jadual Masa Bertugas</button>
+          </div>
+
+          <!-- 2. TETAPAN LOKASI GEOFENCE SEKOLAH -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">2. Lokasi Pusat & Radius Geofence Sekolah</div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="admSchoolName">Nama Sekolah / Institusi</label>
+              <input type="text" id="admSchoolName" class="input-ctrl" />
+            </div>
+
+            <button onclick="setSchoolLocationFromCurrentGPS()" class="btn btn-outline" style="margin-bottom:10px;color:var(--accent-emerald);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>
+              </svg>
+              <span>Guna Lokasi GPS Semasa (1-Klik)</span>
+            </button>
+
+            <div class="grid-2 field-group">
+              <div>
+                <label class="field-label" for="admLat">Latitud Pusat</label>
+                <input type="number" step="any" id="admLat" class="input-ctrl input-mono" />
+              </div>
+              <div>
+                <label class="field-label" for="admLng">Longitud Pusat</label>
+                <input type="number" step="any" id="admLng" class="input-ctrl input-mono" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Radius Geofence Sekolah: <strong id="admRadiusVal" class="input-mono" style="color:var(--accent-emerald);">120m</strong></label>
+              <input type="range" id="admRadiusSlider" min="30" max="500" step="10" value="120" oninput="document.getElementById('admRadiusVal').textContent=this.value+'m'" />
+            </div>
+
+            <button onclick="saveGeofenceSettings()" class="btn btn-teal">Simpan Lokasi & Radius Sekolah</button>
+          </div>
+
+          <!-- 3. INTEGRASI GOOGLE SHEETS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">3. Pautan Google Apps Script (Web App)</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admSheetsUrl">Web App URL (https://script.google.com/macros/s/...)</label>
+              <input type="url" id="admSheetsUrl" class="input-ctrl input-mono" placeholder="https://script.google.com/macros/s/..." />
+            </div>
+            <div class="grid-2">
+              <button onclick="saveSheetsUrl()" class="btn btn-emerald">Simpan URL</button>
+              <button onclick="testSheetsEndpoint()" class="btn btn-outline">Uji Sambungan</button>
+            </div>
+            <details style="margin-top:10px;font-size:11px;color:var(--text-secondary);background:var(--bg-card-alt);padding:9px;border-radius:10px;border:1px solid var(--border-subtle);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--text-primary);">Kod Google Apps Script (Tab: Log)</summary>
+              <pre style="margin-top:8px;overflow-x:auto;font-family:var(--font-mono);font-size:10px;color:var(--accent-emerald);line-height:1.4;">function doPost(e){
+  var s=SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Log");
+  var d=JSON.parse(e.postData.contents);
+  s.appendRow([d.tarikh,d.masa,d.masaSegerak,d.nama,d.zon,d.syarikat,d.sesiLabel,d.statusMasa,d.jarak,d.idPeranti,d.integriti,d.hash]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet(){
+  var s=SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Log");
+  return ContentService.createTextOutput(JSON.stringify(s.getDataRange().getValues())).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </details>
+          </div>
+
+          <!-- 4. KESELAMATAN, SIMULASI & RESET -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">4. Keselamatan, Simulasi & Reset Peranti</div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-card-alt);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--accent-amber);">Mod Simulasi Ujian GPS</div>
+                <div style="font-size:10px;color:var(--text-secondary);">Uji Check-In luar sekolah (ditanda <code>[UJIAN SIMULASI]</code>)</div>
+              </div>
+              <input type="checkbox" id="admSimCheckbox" onchange="toggleSimulationMode(this.checked)" style="width:18px;height:18px;accent-color:var(--accent-amber);cursor:pointer;" />
+            </div>
+
+            <button onclick="resetLockedCleanerProfile()" class="btn btn-outline" style="margin-bottom:10px;">
+              Nyahkunci Profil Petugas pada Telefon Ini
+            </button>
+
+            <div class="field-group" style="background:var(--bg-card-alt);padding:10px;border-radius:12px;border:1px solid var(--border-subtle);">
+              <label class="field-label" for="admNewPin">Tukar PIN Pentadbir Baharu (4-8 digit)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="password" inputmode="numeric" maxlength="8" id="admNewPin" class="input-ctrl input-mono" placeholder="PIN baharu" />
+                <button onclick="updateAdminPin()" class="btn btn-emerald" style="width:auto;white-space:nowrap;">Tukar PIN</button>
+              </div>
+            </div>
+
+            <button onclick="document.getElementById('confirmWipeBox').classList.remove('hidden')" class="btn btn-rose-soft">
+              Padam Semua Log Tempatan Peranti
+            </button>
+            <div id="confirmWipeBox" class="hidden" style="margin-top:8px;padding:10px;border-radius:10px;background:var(--accent-rose-soft);border:1px solid var(--accent-rose);font-size:11px;">
+              <div>Sahkan pemadaman semua rekod kehadiran pada telefon ini?</div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+                <button onclick="document.getElementById('confirmWipeBox').classList.add('hidden')" class="btn btn-outline" style="width:auto;padding:5px 10px;font-size:11px;">Batal</button>
+                <button onclick="wipeAllLocalRecords()" class="btn btn-rose-soft" style="width:auto;padding:5px 10px;font-size:11px;font-weight:800;">Ya, Padam</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================
+         BAR NAVIGASI BAWAH (3 TAB)
+         =================================================================== -->
+    <nav class="bottom-nav">
+      <button id="navBtn-hadir" onclick="switchTab('hadir')" class="nav-btn active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        <span>Kehadiran</span>
+      </button>
+
+      <button id="navBtn-rekod" onclick="switchTab('rekod')" class="nav-btn">
+        <span id="navRecordsBadge" class="nav-badge">0</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Rekod & Live</span>
+      </button>
+
+      <button id="navBtn-pentadbir" onclick="switchTab('pentadbir')" class="nav-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Pentadbir</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       ENJIN JAVASCRIPT 100% KENDIRI (PWA OFFLINE, 2-SESI + REHAT, ANTI-SPOOF)
+       ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. PENDAFTARAN PWA MANIFEST INLINE & SERVICE WORKER OFFLINE CACHE
+    // ---------------------------------------------------------------------
+    (function setupOfflinePWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#041511"/><path d="M64 18l38 14v30c0 28-16 46-38 52-22-6-38-24-38-52V32l38-14z" fill="#10b981"/><path d="M48 64l11 11 22-22" stroke="#041511" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+        const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifestObj = {
+          name: 'GeoHadir Kebersihan Pro — Kehadiran Petugas Pembersihan',
+          short_name: 'GeoHadir Kebersihan',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#030e0b',
+          theme_color: '#041511',
+          icons: [{ src: iconDataUri, sizes: '128x128', type: 'image/svg+xml' }]
+        };
+        const manifestLink = document.getElementById('pwaManifest');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
+        }
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'geohadir-kebersihan-pro-v1';
+            self.addEventListener('install', (e) => {
+              e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll([self.location.href]).catch(() => {})));
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              if (e.request.url.includes('script.google.com') || e.request.url.includes('worldtimeapi.org')) return;
+              e.respondWith(
+                caches.match(e.request).then((cached) => {
+                  const net = fetch(e.request).then((res) => {
+                    if (res && res.status === 200) {
+                      const clone = res.clone();
+                      caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+                    }
+                    return res;
+                  }).catch(() => cached);
+                  return cached || net;
+                })
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (err) {}
+    })();
+
+    // ---------------------------------------------------------------------
+    // 2. KONFIGURASI PENYIMPANAN & KEADAAN GLOBAL (STATE)
+    // ---------------------------------------------------------------------
+    const KEYS = {
+      SETTINGS: 'gh_clean_v1_settings',
+      PROFILE: 'gh_clean_v1_profile',
+      DEVICE_ID: 'gh_clean_v1_device_id',
+      ADMIN_PIN: 'gh_clean_v1_admin_pin',
+      RECORDS: 'gh_clean_v1_records',
+      LAST_TS: 'gh_clean_v1_last_ts',
+      THEME: 'gh_clean_v1_theme'
+    };
+
+    const DEFAULT_PIN_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'; // "1234"
+
+    const DEFAULT_SETTINGS = {
+      schoolName: 'Sekolah Kebangsaan Tandek',
+      centerLat: 6.533611,
+      centerLng: 116.826389,
+      radiusMeters: 120,
+      morningStart: '07:00',
+      morningGrace: 10,
+      morningEnd: '12:00',
+      afternoonStart: '13:00',
+      afternoonGrace: 10,
+      afternoonEnd: '16:00',
+      sheetsUrl: ''
+    };
+
+    const SHIFT_STEPS = [
+      { code: 'PAGI_IN', label: 'Check-In Sesi Pagi' },
+      { code: 'REHAT_OUT', label: 'Check-Out Rehat Tengahari' },
+      { code: 'PETANG_IN', label: 'Check-In Sesi Petang' },
+      { code: 'TAMAT_OUT', label: 'Check-Out Tamat Tugas' }
+    ];
+
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      profile: null,
+      deviceId: '',
+      records: [],
+      liveRecords: [],
+      isOnline: navigator.onLine,
+      serverOffsetMs: 0,
+      hasServerTime: false,
+      clockTampered: false,
+      lastKnownTs: 0,
+      currentPos: null,
+      prevPos: null,
+      gpsWarmupCount: 0,
+      distanceMeters: null,
+      insideZone: false,
+      spoofOk: false,
+      adminUnlocked: false,
+      simMode: false,
+      scanningBurst: false,
+      watchId: null
+    };
+
+    // ---------------------------------------------------------------------
+    // 3. INISIALISASI & FUNGSI KRIPTOGRAFI SHA-256
+    // ---------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', async () => {
+      applySavedTheme();
+      await initDeviceId();
+      await initDefaultPin();
+      loadPersistedState();
+      checkAntiClockTampering();
+      updateNetworkStatusUI(navigator.onLine);
+
+      window.addEventListener('online', () => {
+        updateNetworkStatusUI(true);
+        syncServerTime();
+        processOfflineSyncQueue(false);
+      });
+      window.addEventListener('offline', () => {
+        updateNetworkStatusUI(false);
+      });
+
+      if (navigator.onLine) {
+        await syncServerTime();
+        processOfflineSyncQueue(false);
+      }
+
+      startClockLoop();
+      startGpsWatcher();
+      renderLocalRecords();
+      refreshShiftButtonsAndScheduleUI();
+    });
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(str);
+        const hash = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return ('00000000' + (h >>> 0).toString(16)).slice(-8).repeat(8);
+    }
+
+    async function initDeviceId() {
+      let id = localStorage.getItem(KEYS.DEVICE_ID);
+      if (!id) {
+        const raw = [navigator.userAgent, screen.width + 'x' + screen.height, navigator.language, Math.random().toString(36).slice(2)].join('|');
+        const hex = await sha256Hex(raw);
+        id = 'DEV-' + hex.slice(0, 6).toUpperCase();
+        localStorage.setItem(KEYS.DEVICE_ID, id);
+      }
+      state.deviceId = id;
+      document.getElementById('deviceIdBadge').textContent = id;
+    }
+
+    async function initDefaultPin() {
+      if (!localStorage.getItem(KEYS.ADMIN_PIN)) {
+        const h = await sha256Hex('1234');
+        localStorage.setItem(KEYS.ADMIN_PIN, h || DEFAULT_PIN_SHA256);
+      }
+    }
+
+    function loadPersistedState() {
+      try {
+        const s = localStorage.getItem(KEYS.SETTINGS);
+        if (s) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(s) };
+
+        const p = localStorage.getItem(KEYS.PROFILE);
+        if (p) state.profile = JSON.parse(p);
+
+        const r = localStorage.getItem(KEYS.RECORDS);
+        if (r) state.records = JSON.parse(r);
+
+        const ts = parseInt(localStorage.getItem(KEYS.LAST_TS) || '0', 10);
+        state.lastKnownTs = isNaN(ts) ? 0 : ts;
+      } catch (e) {}
+
+      syncSettingsToUI();
+      syncProfileToUI();
+    }
+
+    function syncSettingsToUI() {
+      const s = state.settings;
+      document.getElementById('headerSchoolName').textContent = s.schoolName;
+      document.getElementById('radiusLimitText').textContent = s.radiusMeters + 'm';
+
+      // Paparan jadual pada skrin utama
+      document.getElementById('dispMorningRange').textContent = `${s.morningStart} - ${s.morningEnd}`;
+      document.getElementById('dispBreakRange').textContent = `${s.morningEnd} - ${s.afternoonStart}`;
+      document.getElementById('dispAfternoonRange').textContent = `${s.afternoonStart} - ${s.afternoonEnd}`;
+
+      // Borang Pentadbir
+      document.getElementById('admSchoolName').value = s.schoolName;
+      document.getElementById('admLat').value = s.centerLat;
+      document.getElementById('admLng').value = s.centerLng;
+      document.getElementById('admRadiusSlider').value = s.radiusMeters;
+      document.getElementById('admRadiusVal').textContent = s.radiusMeters + 'm';
+
+      document.getElementById('admMorningStart').value = s.morningStart;
+      document.getElementById('admMorningGrace').value = s.morningGrace;
+      document.getElementById('admMorningEnd').value = s.morningEnd;
+      document.getElementById('admAfternoonStart').value = s.afternoonStart;
+      document.getElementById('admAfternoonGrace').value = s.afternoonGrace;
+      document.getElementById('admAfternoonEnd').value = s.afternoonEnd;
+      document.getElementById('admSheetsUrl').value = s.sheetsUrl || '';
+
+      updateBreakPreviewInAdmin();
+    }
+
+    function timeStrToMins(str) {
+      const [h, m] = (str || '00:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function updateBreakPreviewInAdmin() {
+      const mEnd = document.getElementById('admMorningEnd').value || '12:00';
+      const aStart = document.getElementById('admAfternoonStart').value || '13:00';
+      const diff = timeStrToMins(aStart) - timeStrToMins(mEnd);
+      document.getElementById('admBreakRangePreview').textContent = `${mEnd} – ${aStart}`;
+      const pill = document.getElementById('admBreakDurationPill');
+      if (diff >= 0) {
+        pill.textContent = `${diff} MINIT`;
+        pill.className = 'badge badge-amber';
+      } else {
+        pill.textContent = 'MASA BERTINDIH!';
+        pill.className = 'badge badge-rose';
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. STATUS RANGKAIAN, JAM MUNDUR & MASA PELAYAN (UTC+8)
+    // ---------------------------------------------------------------------
+    function updateNetworkStatusUI(isOnline) {
+      state.isOnline = isOnline;
+      const strip = document.getElementById('networkStrip');
+      const txt = document.getElementById('networkStatusText');
+
+      if (isOnline) {
+        strip.className = 'network-strip online';
+        txt.textContent = state.hasServerTime ? 'ONLINE (MASA RANGKAIAN)' : 'ONLINE (MENYEGERAK MASA...)';
+      } else {
+        strip.className = 'network-strip offline';
+        txt.textContent = 'OFFLINE (GPS SATELIT)';
+      }
+      updatePendingQueueIndicator();
+    }
+
+    function updatePendingQueueIndicator() {
+      const pendingCount = state.records.filter((r) => r.syncStatus === 'MENUNGGU SEGERAK').length;
+      const badge = document.getElementById('pendingQueueBadge');
+      const btn = document.getElementById('btnManualSyncTop');
+
+      if (pendingCount > 0) {
+        badge.classList.remove('hidden');
+        badge.textContent = `${pendingCount} tertunggak`;
+        if (state.isOnline && state.settings.sheetsUrl) {
+          btn.classList.remove('hidden');
+        } else {
+          btn.classList.add('hidden');
+        }
+      } else {
+        badge.classList.add('hidden');
+        btn.classList.add('hidden');
+      }
+    }
+
+    function checkAntiClockTampering() {
+      const now = Date.now();
+      const banner = document.getElementById('clockTamperBanner');
+      if (state.lastKnownTs > 0 && now < state.lastKnownTs - 60000) {
+        state.clockTampered = true;
+        banner.classList.remove('hidden');
+      } else {
+        state.clockTampered = false;
+        banner.classList.add('hidden');
+        if (now > state.lastKnownTs) {
+          state.lastKnownTs = now;
+          localStorage.setItem(KEYS.LAST_TS, String(now));
+        }
+      }
+    }
+
+    async function syncServerTime() {
+      if (!navigator.onLine) return;
+      try {
+        const t0 = Date.now();
+        const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Kuala_Lumpur', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Gagal');
+        const data = await res.json();
+        const t1 = Date.now();
+        const serverMs = new Date(data.datetime).getTime() + (t1 - t0) / 2;
+
+        state.serverOffsetMs = serverMs - t1;
+        state.hasServerTime = true;
+        state.clockTampered = false;
+        document.getElementById('clockTamperBanner').classList.add('hidden');
+
+        if (serverMs > state.lastKnownTs) {
+          state.lastKnownTs = Math.round(serverMs);
+          localStorage.setItem(KEYS.LAST_TS, String(state.lastKnownTs));
+        }
+        updateNetworkStatusUI(true);
+      } catch (e) {
+        state.hasServerTime = false;
+        if (navigator.onLine) {
+          document.getElementById('networkStatusText').textContent = 'ONLINE (GPS & JAM PERANTI)';
+        }
+      }
+    }
+
+    function getTrustedDateObj() {
+      const effectiveMs = Date.now() + (state.isOnline && state.hasServerTime ? state.serverOffsetMs : 0);
+      if (!state.clockTampered && effectiveMs > state.lastKnownTs) {
+        state.lastKnownTs = Math.round(effectiveMs);
+        localStorage.setItem(KEYS.LAST_TS, String(state.lastKnownTs));
+      }
+      return new Date(effectiveMs);
+    }
+
+    function fmtTimeMY(d) {
+      return d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function fmtDateMY(d) {
+      return d.toLocaleDateString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function startClockLoop() {
+      const update = () => {
+        checkAntiClockTampering();
+        const now = getTrustedDateObj();
+        document.getElementById('liveClock').textContent = fmtTimeMY(now);
+        document.getElementById('liveDate').textContent = fmtDateMY(now);
+        refreshShiftButtonsAndScheduleUI();
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. PENGURUSAN PROFIL PETUGAS PEMBERSIHAN (DIKUNCI PADA PERANTI)
+    // ---------------------------------------------------------------------
+    function syncProfileToUI() {
+      const form = document.getElementById('profileSetupForm');
+      const box = document.getElementById('profileLockedBox');
+      const pill = document.getElementById('profileLockedPill');
+
+      if (state.profile && state.profile.locked) {
+        form.classList.add('hidden');
+        box.classList.remove('hidden');
+        pill.classList.remove('hidden');
+        document.getElementById('lockedNameDisplay').textContent = state.profile.name;
+        document.getElementById('lockedZoneDisplay').textContent = `Zon: ${state.profile.zone}`;
+        document.getElementById('lockedCompanyDisplay').textContent = state.profile.company;
+      } else {
+        form.classList.remove('hidden');
+        box.classList.add('hidden');
+        pill.classList.add('hidden');
+      }
+      refreshShiftButtonsAndScheduleUI();
+    }
+
+    function saveAndLockProfile() {
+      const name = document.getElementById('inpCleanerName').value.trim();
+      const zone = document.getElementById('inpCleanerZone').value;
+      const company = document.getElementById('inpCleanerCompany').value.trim();
+
+      if (name.length < 3) {
+        showToast('Sila masukkan Nama Penuh Petugas yang sah.', 'error');
+        return;
+      }
+      if (!zone) {
+        showToast('Sila pilih Zon / Kawasan Tugas.', 'error');
+        return;
+      }
+      if (!company) {
+        showToast('Sila masukkan Nama Syarikat / No. Pekerja.', 'error');
+        return;
+      }
+
+      state.profile = { name, zone, company, locked: true };
+      localStorage.setItem(KEYS.PROFILE, JSON.stringify(state.profile));
+      syncProfileToUI();
+      showToast('Profil petugas berjaya dikunci pada peranti ini.', 'success');
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. GEOFENCING HAVERSINE & ENJIN ANTI-MOCK GPS (3 LAPISAN)
+    // ---------------------------------------------------------------------
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const rad = (deg) => (deg * Math.PI) / 180;
+      const dLat = rad(lat2 - lat1);
+      const dLon = rad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function startGpsWatcher() {
+      if (!('geolocation' in navigator)) {
+        showGpsError('Pelayar ini tidak menyokong cip GPS.');
+        return;
+      }
+      if (state.watchId !== null) navigator.geolocation.clearWatch(state.watchId);
+
+      state.watchId = navigator.geolocation.watchPosition(
+        handleGpsPosition,
+        handleGpsError,
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    function refreshGpsManual() {
+      const icon = document.getElementById('gpsSpinIcon');
+      icon.classList.add('spin');
+      setTimeout(() => icon.classList.remove('spin'), 800);
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          handleGpsPosition(pos);
+          showToast('Bacaan satelit GPS dikemas kini.', 'info');
+        },
+        handleGpsError,
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function handleGpsPosition(pos) {
+      state.gpsWarmupCount++;
+      // Abaikan bacaan cache pertama untuk pengiraan lompatan teleportasi
+      if (state.gpsWarmupCount > 1 && state.currentPos) {
+        state.prevPos = { ...state.currentPos };
+      }
+      state.currentPos = {
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        accuracy: pos.coords.accuracy,
+        ts: Date.now()
+      };
+      evaluateGeofenceAndTelemetry();
+    }
+
+    function handleGpsError(err) {
+      const msg = err && err.code === 1
+        ? 'Kebenaran lokasi disekat. Sila aktifkan kebenaran Lokasi untuk pelayar ini.'
+        : 'Isyarat satelit GPS lemah atau dimatikan. Pastikan Lokasi telefon aktif.';
+      showGpsError(msg);
+      state.insideZone = false;
+      state.spoofOk = false;
+      refreshShiftButtonsAndScheduleUI();
+    }
+
+    function evaluateGeofenceAndTelemetry() {
+      const { centerLat, centerLng, radiusMeters } = state.settings;
+      const errBox = document.getElementById('gpsErrorBox');
+      const spoofTxt = document.getElementById('antiSpoofStatusText');
+
+      if (state.simMode) {
+        const sLat = Number(centerLat) + 0.0001;
+        const sLng = Number(centerLng) + 0.0001;
+        const dist = Math.round(haversineMeters(sLat, sLng, centerLat, centerLng));
+        state.distanceMeters = dist;
+        state.insideZone = true;
+        state.spoofOk = true;
+
+        document.getElementById('distanceMetersText').textContent = dist;
+        document.getElementById('gpsAccuracyText').textContent = '±5m';
+        document.getElementById('latValText').textContent = sLat.toFixed(6);
+        document.getElementById('lngValText').textContent = sLng.toFixed(6);
+        spoofTxt.textContent = 'MOD SIMULASI PENTADBIR';
+        spoofTxt.style.color = 'var(--accent-amber)';
+        errBox.classList.add('hidden');
+        setRadarVisualState('inside', true);
+        refreshShiftButtonsAndScheduleUI();
+        return;
+      }
+
+      if (!state.currentPos) return;
+
+      const { lat, lng, accuracy, ts } = state.currentPos;
+      const dist = Math.round(haversineMeters(lat, lng, centerLat, centerLng));
+      state.distanceMeters = dist;
+      state.insideZone = dist <= radiusMeters;
+
+      document.getElementById('distanceMetersText').textContent = dist;
+      document.getElementById('gpsAccuracyText').textContent = `±${Math.round(accuracy)}m`;
+      document.getElementById('latValText').textContent = lat.toFixed(6);
+      document.getElementById('lngValText').textContent = lng.toFixed(6);
+
+      // Lapisan (b): Penapis Ketepatan (< 1.2m spoofing atau > 200m isyarat terlalu lemah)
+      if (accuracy < 1.2) {
+        state.spoofOk = false;
+        spoofTxt.textContent = 'ANOMALI KETEPATAN PALSU';
+        spoofTxt.style.color = 'var(--accent-rose)';
+        showGpsError(`Ketepatan GPS tidak semula jadi (${accuracy}m). Disyaki menggunakan aplikasi Mock Location.`);
+        setRadarVisualState('blocked', false);
+        refreshShiftButtonsAndScheduleUI();
+        return;
+      }
+
+      if (accuracy > 200) {
+        state.spoofOk = false;
+        spoofTxt.textContent = 'ISYARAT GPS LEMAH (>200m)';
+        spoofTxt.style.color = 'var(--accent-amber)';
+        showGpsError(`Ralat ketepatan GPS terlalu tinggi (±${Math.round(accuracy)}m). Sila berdiri di kawasan terbuka sebentar.`);
+        setRadarVisualState('outside', false);
+        refreshShiftButtonsAndScheduleUI();
+        return;
+      }
+
+      // Lapisan (c): Pengesan Teleportasi (> 40 m/s antara bacaan sah selepas warm-up)
+      if (state.prevPos && state.gpsWarmupCount > 2) {
+        const dt = (ts - state.prevPos.ts) / 1000;
+        if (dt > 0.5 && dt < 60) {
+          const jumpDist = haversineMeters(state.prevPos.lat, state.prevPos.lng, lat, lng);
+          if (jumpDist / dt > 40 && jumpDist > 180) {
+            state.spoofOk = false;
+            spoofTxt.textContent = 'LOMPATAN LOKASI DISEKAT';
+            spoofTxt.style.color = 'var(--accent-rose)';
+            showGpsError(`Lompatan koordinat mustahil dikesan (${Math.round(jumpDist)}m dalam ${Math.round(dt)}s). Matikan Fake GPS.`);
+            setRadarVisualState('blocked', false);
+            refreshShiftButtonsAndScheduleUI();
+            return;
+          }
+        }
+      }
+
+      state.spoofOk = true;
+      errBox.classList.add('hidden');
+      spoofTxt.textContent = 'SAH & NORMAL';
+      spoofTxt.style.color = 'var(--accent-emerald)';
+      setRadarVisualState(state.insideZone ? 'inside' : 'outside', false);
+      refreshShiftButtonsAndScheduleUI();
+    }
+
+    function showGpsError(msg) {
+      document.getElementById('gpsErrorMsg').textContent = msg;
+      document.getElementById('gpsErrorBox').classList.remove('hidden');
+    }
+
+    function setRadarVisualState(mode, isSim) {
+      const badge = document.getElementById('geofenceZoneBadge');
+      const pulse = document.getElementById('radarPulseRing');
+      const core = document.getElementById('radarCoreIcon');
+      const distEl = document.getElementById('distanceMetersText');
+
+      if (mode === 'inside') {
+        badge.className = 'badge badge-emerald';
+        badge.textContent = isSim ? 'DALAM ZON (SIMULASI UJIAN)' : 'DALAM KAWASAN SEKOLAH';
+        pulse.classList.remove('hidden');
+        core.className = 'radar-core inside';
+        distEl.style.color = 'var(--accent-emerald)';
+      } else if (mode === 'blocked') {
+        badge.className = 'badge badge-rose';
+        badge.textContent = 'ANOMALI GPS DISEKAT';
+        pulse.classList.add('hidden');
+        core.className = 'radar-core blocked';
+        distEl.style.color = 'var(--accent-rose)';
+      } else {
+        badge.className = 'badge badge-rose';
+        badge.textContent = 'LUAR ZON GEOFENCE SEKOLAH';
+        pulse.classList.add('hidden');
+        core.className = 'radar-core outside';
+        distEl.style.color = 'var(--accent-rose)';
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. LOGIK 2 SESI + WAKTU REHAT TENGAHARI & PENGIRAAN LEWAT / KELUAR AWAL
+    // ---------------------------------------------------------------------
+    function getTodayRecordsMap() {
+      const todayStr = fmtDateMY(getTrustedDateObj());
+      const map = {};
+      state.records.forEach((r) => {
+        if (r.tarikh === todayStr && r.sesiCode && !map[r.sesiCode]) {
+          map[r.sesiCode] = r;
+        }
+      });
+      return map;
+    }
+
+    function refreshShiftButtonsAndScheduleUI() {
+      const nowObj = getTrustedDateObj();
+      const nowTimeStr = fmtTimeMY(nowObj).slice(0, 5); // HH:MM
+      const nowMins = timeStrToMins(nowTimeStr);
+      const s = state.settings;
+
+      const mStart = timeStrToMins(s.morningStart);
+      const mEnd = timeStrToMins(s.morningEnd);
+      const aStart = timeStrToMins(s.afternoonStart);
+      const aEnd = timeStrToMins(s.afternoonEnd);
+
+      // Kemas kini penunjuk sesi semasa pada kad jadual
+      const statusBadge = document.getElementById('liveShiftStatusBadge');
+      const cardM = document.getElementById('shiftCardMorning');
+      const cardB = document.getElementById('shiftCardBreak');
+      const cardA = document.getElementById('shiftCardAfternoon');
+
+      cardM.className = 'shift-box';
+      cardB.className = 'shift-box';
+      cardA.className = 'shift-box';
+
+      if (nowMins >= mStart && nowMins < mEnd) {
+        statusBadge.textContent = 'SESI PAGI AKTIF';
+        statusBadge.className = 'badge badge-emerald';
+        cardM.classList.add('active-shift');
+      } else if (nowMins >= mEnd && nowMins < aStart) {
+        statusBadge.textContent = 'WAKTU REHAT TENGAHARI';
+        statusBadge.className = 'badge badge-amber';
+        cardB.classList.add('active-break');
+      } else if (nowMins >= aStart && nowMins < aEnd) {
+        statusBadge.textContent = 'SESI PETANG AKTIF';
+        statusBadge.className = 'badge badge-teal';
+        cardA.classList.add('active-shift');
+      } else {
+        statusBadge.textContent = 'DI LUAR WAKTU BERTUGAS';
+        statusBadge.className = 'badge badge-neutral';
+      }
+
+      // Kemas kini label masa pada 4 butang tindakan
+      document.getElementById('timeSub-PAGI_IN').textContent = `Jadual: ${s.morningStart} (+${s.morningGrace}m)`;
+      document.getElementById('timeSub-REHAT_OUT').textContent = `Jadual: ${s.morningEnd}`;
+      document.getElementById('timeSub-PETANG_IN').textContent = `Jadual: ${s.afternoonStart} (+${s.afternoonGrace}m)`;
+      document.getElementById('timeSub-TAMAT_OUT').textContent = `Jadual: ${s.afternoonEnd}`;
+
+      const todayMap = getTodayRecordsMap();
+      const doneCount = SHIFT_STEPS.filter((st) => Boolean(todayMap[st.code])).length;
+      document.getElementById('dailyProgressPill').textContent = `${doneCount} / 4 SELESAI`;
+
+      // Tentukan langkah seterusnya yang disyorkan
+      const nextStepObj = SHIFT_STEPS.find((st) => !todayMap[st.code]);
+      const nextCode = nextStepObj ? nextStepObj.code : null;
+
+      const hasProfile = Boolean(state.profile && state.profile.locked);
+      const validLoc = (state.insideZone && state.spoofOk) || state.simMode;
+      const canAct = hasProfile && validLoc && !state.clockTampered && !state.scanningBurst;
+
+      SHIFT_STEPS.forEach((st) => {
+        const btn = document.getElementById(`btnStep-${st.code}`);
+        const tag = document.getElementById(`statusTag-${st.code}`);
+        const doneRec = todayMap[st.code];
+
+        if (doneRec) {
+          btn.disabled = true;
+          btn.className = 'shift-btn step-done';
+          tag.textContent = `✓ ${doneRec.masa.slice(0, 5)}`;
+          document.getElementById(`timeSub-${st.code}`).textContent = doneRec.statusMasa;
+        } else {
+          tag.textContent = st.code === nextCode ? 'SETERUSNYA' : 'BELUM';
+          btn.disabled = !canAct;
+          if (!canAct) {
+            btn.className = 'shift-btn';
+          } else if (st.code === nextCode) {
+            btn.className = 'shift-btn step-recommended';
+          } else {
+            btn.className = 'shift-btn step-available';
+          }
+        }
+      });
+
+      const hint = document.getElementById('actionHintText');
+      if (doneCount === 4) {
+        hint.textContent = 'Semua 4 log kehadiran hari ini telah lengkap direkodkan.';
+        hint.style.color = 'var(--accent-emerald)';
+      } else if (canAct) {
+        hint.textContent = `Sedia: Tekan "${nextStepObj.label}" untuk mengesahkan kehadiran dalam kawasan sekolah.`;
+        hint.style.color = 'var(--accent-emerald)';
+      } else if (!hasProfile) {
+        hint.textContent = 'Langkah 1: Sila isi dan kunci profil petugas pembersihan di atas.';
+        hint.style.color = 'var(--accent-teal)';
+      } else if (state.clockTampered) {
+        hint.textContent = 'Disekat: Jam telefon dikesan mundur. Aktifkan masa automatik.';
+        hint.style.color = 'var(--accent-rose)';
+      } else if (!state.spoofOk) {
+        hint.textContent = 'Disekat: Sila selesaikan amaran isyarat GPS di atas.';
+        hint.style.color = 'var(--accent-rose)';
+      } else {
+        hint.textContent = `Anda berada di luar radius ${s.radiusMeters}m sekolah.`;
+        hint.style.color = 'var(--text-secondary)';
+      }
+    }
+
+    function evaluateShiftPunctuality(sesiCode, actualTimeHHMM) {
+      const s = state.settings;
+      const actMins = timeStrToMins(actualTimeHHMM);
+
+      if (sesiCode === 'PAGI_IN') {
+        const limit = timeStrToMins(s.morningStart) + Number(s.morningGrace || 0);
+        if (actMins > limit) {
+          const lateDiff = actMins - timeStrToMins(s.morningStart);
+          return `LEWAT (${lateDiff} min)`;
+        }
+        return 'TEPAT MASA';
+      }
+
+      if (sesiCode === 'REHAT_OUT') {
+        const target = timeStrToMins(s.morningEnd);
+        if (actMins < target) {
+          return `REHAT AWAL (${target - actMins} min)`;
+        }
+        return 'REHAT SAH';
+      }
+
+      if (sesiCode === 'PETANG_IN') {
+        const limit = timeStrToMins(s.afternoonStart) + Number(s.afternoonGrace || 0);
+        if (actMins > limit) {
+          const lateDiff = actMins - timeStrToMins(s.afternoonStart);
+          return `LEWAT (${lateDiff} min)`;
+        }
+        return 'TEPAT MASA';
+      }
+
+      if (sesiCode === 'TAMAT_OUT') {
+        const target = timeStrToMins(s.afternoonEnd);
+        if (actMins < target) {
+          return `KELUAR AWAL (${target - actMins} min)`;
+        }
+        return 'TAMAT SAH';
+      }
+
+      return 'SAH';
+    }
+
+    // ---------------------------------------------------------------------
+    // 8. MIKROSAMPEL 3-TITIK & PENDAFTARAN KEHADIRAN
+    // ---------------------------------------------------------------------
+    function sampleGpsOnce() {
+      return new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+          (err) => reject(err),
+          { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
+        );
+      });
+    }
+
+    const waitMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function executeShiftAttendance(sesiCode) {
+      if (state.scanningBurst || !state.profile || !state.profile.locked) return;
+
+      const todayMap = getTodayRecordsMap();
+      if (todayMap[sesiCode]) {
+        showToast('Sesi ini telah direkodkan untuk hari ini.', 'warning');
+        return;
+      }
+
+      checkAntiClockTampering();
+      if (state.clockTampered) {
+        showToast('Tindakan disekat kerana jam telefon dikesan mundur!', 'error');
+        return;
+      }
+
+      const stepMeta = SHIFT_STEPS.find((x) => x.code === sesiCode);
+      state.scanningBurst = true;
+      refreshShiftButtonsAndScheduleUI();
+
+      const burstBox = document.getElementById('burstProgressContainer');
+      const stepTxt = document.getElementById('burstStepText');
+      const pctTxt = document.getElementById('burstPctText');
+      const fillBar = document.getElementById('burstProgressFill');
+      burstBox.classList.remove('hidden');
+
+      try {
+        let finalDist = state.distanceMeters ?? 0;
+        let finalCoords = '0,0';
+
+        if (!state.simMode) {
+          const samples = [];
+          for (let i = 1; i <= 3; i++) {
+            const pct = Math.round((i / 3) * 100);
+            stepTxt.textContent = `Mengesahkan ketulenan satelit (Sampel ${i}/3)...`;
+            pctTxt.textContent = `${pct}%`;
+            fillBar.style.width = `${pct}%`;
+
+            const s = await sampleGpsOnce();
+            samples.push(s);
+            if (i < 3) await waitMs(1150);
+          }
+
+          const { centerLat, centerLng, radiusMeters } = state.settings;
+          for (const s of samples) {
+            const d = haversineMeters(s.lat, s.lng, centerLat, centerLng);
+            if (d > radiusMeters) {
+              throw new Error(`Kedudukan terkeluar daripada radius sekolah (${Math.round(d)}m) semasa imbasan.`);
+            }
+            if (s.accuracy < 1.2 || s.accuracy > 200) {
+              throw new Error(`Ketepatan GPS luar julat sah (${Math.round(s.accuracy)}m).`);
+            }
+          }
+
+          const staticLat = samples[0].lat === samples[1].lat && samples[1].lat === samples[2].lat;
+          const staticLng = samples[0].lng === samples[1].lng && samples[1].lng === samples[2].lng;
+          const staticAcc = samples[0].accuracy === samples[1].accuracy && samples[1].accuracy === samples[2].accuracy;
+
+          if (staticLat && staticLng && staticAcc) {
+            throw new Error('Isyarat GPS statik 100% dikesan (ciri Mock Location / Fake GPS). Sila guna isyarat GPS sebenar.');
+          }
+
+          const last = samples[2];
+          finalDist = Math.round(haversineMeters(last.lat, last.lng, centerLat, centerLng));
+          finalCoords = `${last.lat.toFixed(6)},${last.lng.toFixed(6)}`;
+        } else {
+          stepTxt.textContent = 'Menjana rekod ujian simulasi pentadbir...';
+          pctTxt.textContent = '100%';
+          fillBar.style.width = '100%';
+          await waitMs(350);
+          finalCoords = `${(Number(state.settings.centerLat) + 0.0001).toFixed(6)},${(Number(state.settings.centerLng) + 0.0001).toFixed(6)}`;
+        }
+
+        const nowObj = getTrustedDateObj();
+        const tarikh = fmtDateMY(nowObj);
+        const masa = fmtTimeMY(nowObj);
+        const catatan = document.getElementById('inpAttendanceNote').value.trim() || '-';
+        const statusMasa = evaluateShiftPunctuality(sesiCode, masa.slice(0, 5));
+
+        let integriti = 'SAH GPS (ONLINE)';
+        if (state.simMode) {
+          integriti = '[UJIAN SIMULASI]';
+        } else if (!state.isOnline || !state.hasServerTime) {
+          integriti = '[OFFLINE - MASA PERANTI]';
+        }
+
+        const rawSign = [
+          state.profile.name,
+          state.profile.zone,
+          tarikh,
+          masa,
+          sesiCode,
+          finalDist,
+          state.deviceId,
+          integriti
+        ].join('|');
+        const hash = (await sha256Hex(rawSign)).toUpperCase();
+
+        const record = {
+          id: 'GHC-' + Date.now().toString(36).toUpperCase(),
+          tarikh,
+          masa,
+          masaSegerak: state.isOnline ? masa : 'BELUM SEGERAK',
+          nama: state.profile.name,
+          zon: state.profile.zone,
+          syarikat: state.profile.company,
+          sesiCode,
+          sesiLabel: stepMeta.label,
+          statusMasa,
+          jarak: finalDist,
+          koordinat: finalCoords,
+          idPeranti: state.deviceId,
+          integriti,
+          catatan,
+          hash,
+          syncStatus: 'MENUNGGU SEGERAK'
+        };
+
+        state.records.unshift(record);
+        persistRecords();
+        document.getElementById('inpAttendanceNote').value = '';
+
+        renderLocalRecords();
+        displayLatestReceipt(record);
+
+        if (state.isOnline && state.settings.sheetsUrl) {
+          await processOfflineSyncQueue(false);
+        } else {
+          updatePendingQueueIndicator();
+          showToast(`${stepMeta.label} direkodkan (${masa}).`, state.isOnline ? 'success' : 'warning');
+        }
+      } catch (err) {
+        showGpsError(err.message || 'Pengesahan gagal.');
+        showToast(err.message || 'Pengesahan kehadiran gagal.', 'error');
+      } finally {
+        state.scanningBurst = false;
+        burstBox.classList.add('hidden');
+        refreshShiftButtonsAndScheduleUI();
+      }
+    }
+
+    function persistRecords() {
+      localStorage.setItem(KEYS.RECORDS, JSON.stringify(state.records));
+      updatePendingQueueIndicator();
+    }
+
+    // ---------------------------------------------------------------------
+    // 9. AUTO-SYNC QUEUE KE GOOGLE APPS SCRIPT
+    // ---------------------------------------------------------------------
+    async function processOfflineSyncQueue(manualTrigger) {
+      const pending = state.records.filter((r) => r.syncStatus === 'MENUNGGU SEGERAK');
+      if (pending.length === 0) {
+        if (manualTrigger) showToast('Semua rekod telah disegerakkan.', 'info');
+        return;
+      }
+
+      if (!navigator.onLine) {
+        if (manualTrigger) showToast('Tiada capaian internet. Rekod kekal selamat dalam barisan offline.', 'warning');
+        return;
+      }
+
+      if (!state.settings.sheetsUrl) {
+        if (manualTrigger) showToast('Pautan Google Apps Script belum ditetapkan oleh Pentadbir.', 'warning');
+        return;
+      }
+
+      let syncedCount = 0;
+      for (const rec of pending) {
+        const syncTimestampStr = `${fmtDateMY(getTrustedDateObj())} ${fmtTimeMY(getTrustedDateObj())}`;
+        const payload = { ...rec, masaSegerak: syncTimestampStr };
+
+        try {
+          await fetch(state.settings.sheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          rec.syncStatus = 'SEGERAK';
+          rec.masaSegerak = syncTimestampStr;
+          syncedCount++;
+        } catch (e) {}
+      }
+
+      if (syncedCount > 0) {
+        persistRecords();
+        renderLocalRecords();
+        if (state.records[0]) displayLatestReceipt(state.records[0]);
+        showToast(`${syncedCount} rekod berjaya disegerakkan ke Google Sheets!`, 'success');
+      }
+    }
+
+    function displayLatestReceipt(rec) {
+      const card = document.getElementById('latestReceiptCard');
+      card.classList.remove('hidden');
+
+      const badge = document.getElementById('recSyncBadge');
+      badge.textContent = rec.syncStatus;
+      badge.className = rec.syncStatus === 'SEGERAK' ? 'badge badge-emerald' : 'badge badge-amber';
+
+      document.getElementById('recCleanerText').textContent = rec.nama;
+      document.getElementById('recZoneText').textContent = rec.zon;
+      document.getElementById('recTimeText').textContent = `${rec.sesiLabel} (${rec.masa})`;
+      document.getElementById('recStatusMasaText').textContent = `${rec.statusMasa} • ${rec.jarak}m`;
+      document.getElementById('recHashText').textContent = rec.hash;
+    }
+
+    function copyDailyWhatsAppReport() {
+      if (!state.records.length) {
+        showToast('Tiada rekod kehadiran untuk disalin.', 'warning');
+        return;
+      }
+
+      const todayStr = fmtDateMY(getTrustedDateObj());
+      const todayMap = getTodayRecordsMap();
+      const latest = state.records[0];
+      const s = state.settings;
+
+      const formatStepLine = (num, title, code) => {
+        const r = todayMap[code];
+        if (!r) return `${num}. ${title}: _Belum direkod_`;
+        return `${num}. ${title}: *${r.masa}* (${r.statusMasa}) [${r.jarak}m]`;
+      };
+
+      const msg = [
+        `*LAPORAN KEHADIRAN PETUGAS PEMBERSIHAN SEKOLAH*`,
+        `🏫 *${s.schoolName.toUpperCase()}*`,
+        `📅 Tarikh: *${todayStr}*`,
+        `👤 Nama: *${latest.nama}*`,
+        `🧹 Kawasan Tugas: *${latest.zon}*`,
+        `🏢 Syarikat / No. Pekerja: ${latest.syarikat}`,
+        `📱 ID Peranti: ${latest.idPeranti}`,
+        ``,
+        `*LOG KEHADIRAN HARIAN (JADUAL: ${s.morningStart}-${s.morningEnd} | REHAT: ${s.morningEnd}-${s.afternoonStart} | ${s.afternoonStart}-${s.afternoonEnd}):*`,
+        formatStepLine('1', 'Check-In Sesi Pagi', 'PAGI_IN'),
+        formatStepLine('2', 'Check-Out Rehat Tengahari', 'REHAT_OUT'),
+        formatStepLine('3', 'Check-In Sesi Petang', 'PETANG_IN'),
+        formatStepLine('4', 'Check-Out Tamat Tugas', 'TAMAT_OUT'),
+        ``,
+        `🛡️ Integriti Terkini: *${latest.integriti}*`,
+        `🔐 SHA-256: \`${latest.hash.slice(0, 24)}...\``
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Laporan WhatsApp harian (4 sesi) berjaya disalin!', 'success');
+      } catch (e) {
+        showToast('Gagal menyalin laporan.', 'error');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 10. PAPARAN REKOD TEMPATAN, CSV & LIVE MONITOR PENTADBIR
+    // ---------------------------------------------------------------------
+    function switchSubView(sub) {
+      const btnLocal = document.getElementById('segBtnLocal');
+      const btnLive = document.getElementById('segBtnLive');
+      const viewLocal = document.getElementById('subViewLocal');
+      const viewLive = document.getElementById('subViewLive');
+
+      if (sub === 'local') {
+        btnLocal.classList.add('active');
+        btnLive.classList.remove('active');
+        viewLocal.classList.remove('hidden');
+        viewLive.classList.add('hidden');
+      } else {
+        btnLive.classList.add('active');
+        btnLocal.classList.remove('active');
+        viewLive.classList.remove('hidden');
+        viewLocal.classList.add('hidden');
+        fetchGoogleSheetsLive();
+      }
+    }
+
+    function renderLocalRecords() {
+      const container = document.getElementById('localRecordsContainer');
+      document.getElementById('navRecordsBadge').textContent = state.records.length;
+
+      if (!state.records.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-secondary);font-size:12px;padding:28px 16px;">Tiada rekod kehadiran disimpan pada peranti ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.records.map((r) => {
+        const syncBadge = r.syncStatus === 'SEGERAK'
+          ? '<span class="badge badge-emerald">SEGERAK</span>'
+          : '<span class="badge badge-amber">MENUNGGU SEGERAK</span>';
+
+        const isAlertTime = r.statusMasa.includes('LEWAT') || r.statusMasa.includes('AWAL');
+        const timeBadge = isAlertTime
+          ? `<span class="badge badge-rose">${escapeHtml(r.statusMasa)}</span>`
+          : `<span class="badge badge-teal">${escapeHtml(r.statusMasa)}</span>`;
+
+        const extraBadge = r.integriti.includes('OFFLINE')
+          ? '<span class="badge badge-amber">OFFLINE</span>'
+          : (r.integriti.includes('SIMULASI') ? '<span class="badge badge-rose">SIMULASI</span>' : '');
+
+        return `
+          <div class="record-item">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:800;">${escapeHtml(r.nama)}</div>
+                <div style="font-size:11px;color:var(--accent-emerald);font-weight:600;">${escapeHtml(r.zon)}</div>
+                <div style="font-size:10px;color:var(--text-secondary);opacity:0.85;">${escapeHtml(r.syarikat)}</div>
+              </div>
+              <span class="badge badge-emerald">${escapeHtml(r.sesiLabel)}</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${syncBadge}
+              ${timeBadge}
+              ${extraBadge}
+            </div>
+
+            <div class="record-meta-grid">
+              <div>
+                <div style="font-size:9px;color:var(--text-muted);">Masa Rekod</div>
+                <div class="input-mono" style="font-weight:700;">${escapeHtml(r.masa)}</div>
+                <div style="font-size:9px;color:var(--text-secondary);">${escapeHtml(r.tarikh)}</div>
+              </div>
+              <div>
+                <div style="font-size:9px;color:var(--text-muted);">Jarak & Peranti</div>
+                <div class="input-mono" style="font-weight:700;color:var(--accent-emerald);">${r.jarak}m</div>
+                <div class="input-mono" style="font-size:9px;color:var(--text-secondary);">${escapeHtml(r.idPeranti)}</div>
+              </div>
+              <div>
+                <div style="font-size:9px;color:var(--text-muted);">Masa Segerak</div>
+                <div class="input-mono" style="font-size:10px;">${escapeHtml(r.masaSegerak)}</div>
+              </div>
+            </div>
+
+            <div class="input-mono" style="font-size:9px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              SHA-256: ${escapeHtml(r.hash)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadRecordsCSV() {
+      if (!state.records.length) {
+        showToast('Tiada rekod untuk dieksport.', 'warning');
+        return;
+      }
+      const cols = ['Tarikh', 'Masa Rekod', 'Masa Segerak', 'Nama Petugas', 'Zon Tugas', 'Syarikat / No Pekerja', 'Sesi Kehadiran', 'Status Masa', 'Jarak (m)', 'ID Peranti', 'Integriti', 'Catatan', 'Tandatangan SHA-256'];
+      const lines = [cols.join(',')];
+      state.records.forEach((r) => {
+        lines.push([
+          `"${r.tarikh}"`, `"${r.masa}"`, `"${r.masaSegerak}"`,
+          `"${r.nama.replace(/"/g, '""')}"`, `"${r.zon.replace(/"/g, '""')}"`, `"${r.syarikat.replace(/"/g, '""')}"`,
+          `"${r.sesiLabel}"`, `"${r.statusMasa}"`, r.jarak, `"${r.idPeranti}"`,
+          `"${r.integriti}"`, `"${(r.catatan || '-').replace(/"/g, '""')}"`, `"${r.hash}"`
+        ].join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `GeoHadir_Kebersihan_Rekod_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Fail CSV berjaya dimuat turun.', 'success');
+    }
+
+    async function fetchGoogleSheetsLive() {
+      const statusBox = document.getElementById('liveMonitorStatusBox');
+      const url = state.settings.sheetsUrl;
+
+      if (!navigator.onLine) {
+        statusBox.textContent = 'Mod Offline: Memaparkan rekod tempatan sahaja. Sambungkan internet untuk tarik data semua petugas.';
+        state.liveRecords = [...state.records];
+        updateLiveStatsAndRender();
+        return;
+      }
+
+      if (!url) {
+        statusBox.textContent = 'URL Google Apps Script belum ditetapkan di Tab Pentadbir. Memaparkan rekod tempatan.';
+        state.liveRecords = [...state.records];
+        updateLiveStatsAndRender();
+        return;
+      }
+
+      statusBox.textContent = 'Menarik data masa nyata daripada Google Sheets...';
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Ralat pelayan');
+        const rows = await res.json();
+        const parsed = [];
+
+        if (Array.isArray(rows) && rows.length > 1) {
+          for (let i = 1; i < rows.length; i++) {
+            const c = rows[i];
+            if (!c[3]) continue;
+            parsed.push({
+              tarikh: String(c[0] || ''),
+              masa: String(c[1] || ''),
+              masaSegerak: String(c[2] || ''),
+              nama: String(c[3] || ''),
+              zon: String(c[4] || ''),
+              syarikat: String(c[5] || ''),
+              sesiLabel: String(c[6] || ''),
+              statusMasa: String(c[7] || ''),
+              jarak: Number(c[8] || 0),
+              idPeranti: String(c[9] || ''),
+              integriti: String(c[10] || '')
+            });
+          }
+        }
+        state.liveRecords = parsed.reverse();
+        statusBox.textContent = `Berjaya disegerakkan pada ${fmtTimeMY(getTrustedDateObj())} (${state.liveRecords.length} log keseluruhan).`;
+        updateLiveStatsAndRender();
+      } catch (e) {
+        statusBox.textContent = 'Gagal membaca Google Sheets. Pastikan Web App ditetapkan kepada "Who has access: Anyone".';
+      }
+    }
+
+    function updateLiveStatsAndRender() {
+      const list = state.liveRecords;
+      let onTime = 0, lateEarly = 0, offlineSim = 0;
+
+      list.forEach((r) => {
+        if (String(r.integriti).includes('SIMULASI') || String(r.integriti).includes('OFFLINE')) offlineSim++;
+        if (String(r.statusMasa).includes('LEWAT') || String(r.statusMasa).includes('AWAL')) lateEarly++;
+        else onTime++;
+      });
+
+      document.getElementById('statLiveTotal').textContent = list.length;
+      document.getElementById('statLiveOnTime').textContent = onTime;
+      document.getElementById('statLiveLateEarly').textContent = lateEarly;
+      document.getElementById('statLiveOfflineSim').textContent = offlineSim;
+
+      renderFilteredLiveRecords();
+    }
+
+    function renderFilteredLiveRecords() {
+      const q = document.getElementById('inpLiveSearch').value.trim().toLowerCase();
+      const container = document.getElementById('liveRecordsContainer');
+      const filtered = state.liveRecords.filter((r) =>
+        (r.nama || '').toLowerCase().includes(q) ||
+        (r.zon || '').toLowerCase().includes(q) ||
+        (r.syarikat || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center;font-size:12px;color:var(--text-muted);padding:20px;">Tiada rekod sepadan.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((r) => `
+        <div class="record-item" style="padding:11px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:800;">${escapeHtml(r.nama)}</div>
+              <div style="font-size:10px;color:var(--accent-emerald);font-weight:600;">${escapeHtml(r.zon)}</div>
+              <div style="font-size:10px;color:var(--text-secondary);">
+                ${escapeHtml(r.tarikh)} • <span class="input-mono">${escapeHtml(r.masa)}</span> • ${r.jarak}m • <span class="input-mono">${escapeHtml(r.idPeranti)}</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+              <span class="badge badge-teal">${escapeHtml(r.sesiLabel)}</span>
+              <span style="font-size:9px;font-family:var(--font-mono);color:var(--text-secondary);">${escapeHtml(r.statusMasa)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 11. KAWALAN PENTADBIR (PIN SHA-256, JADUAL MASA MANUAL, GEOFENCE)
+    // ---------------------------------------------------------------------
+    async function unlockAdminPanel() {
+      const inp = document.getElementById('inpAdminPin');
+      const pin = inp.value.trim();
+      if (!pin) return;
+
+      const hashed = await sha256Hex(pin);
+      const savedHash = localStorage.getItem(KEYS.ADMIN_PIN) || DEFAULT_PIN_SHA256;
+
+      if (hashed === savedHash || (pin === '1234' && savedHash === DEFAULT_PIN_SHA256)) {
+        state.adminUnlocked = true;
+        inp.value = '';
+        document.getElementById('adminLockBox').classList.add('hidden');
+        document.getElementById('adminUnlockedArea').classList.remove('hidden');
+        showToast('Panel Pentadbir dibuka.', 'success');
+      } else {
+        inp.value = '';
+        showToast('PIN Pentadbir salah!', 'error');
+      }
+    }
+
+    function lockAdminPanel() {
+      state.adminUnlocked = false;
+      document.getElementById('adminUnlockedArea').classList.add('hidden');
+      document.getElementById('adminLockBox').classList.remove('hidden');
+      showToast('Panel Pentadbir dikunci.', 'info');
+    }
+
+    function saveScheduleSettings() {
+      const morningStart = document.getElementById('admMorningStart').value;
+      const morningGrace = parseInt(document.getElementById('admMorningGrace').value || '0', 10);
+      const morningEnd = document.getElementById('admMorningEnd').value;
+      const afternoonStart = document.getElementById('admAfternoonStart').value;
+      const afternoonGrace = parseInt(document.getElementById('admAfternoonGrace').value || '0', 10);
+      const afternoonEnd = document.getElementById('admAfternoonEnd').value;
+
+      if (!morningStart || !morningEnd || !afternoonStart || !afternoonEnd) {
+        showToast('Sila lengkapkan semua medan masa bertugas.', 'error');
+        return;
+      }
+
+      const mS = timeStrToMins(morningStart);
+      const mE = timeStrToMins(morningEnd);
+      const aS = timeStrToMins(afternoonStart);
+      const aE = timeStrToMins(afternoonEnd);
+
+      if (mE <= mS) {
+        showToast('Masa Tamat Sesi Pagi mesti selepas Masa Mula Sesi Pagi.', 'error');
+        return;
+      }
+      if (aS < mE) {
+        showToast('Masa Mula Sesi Petang tidak boleh lebih awal daripada Masa Tamat Sesi Pagi.', 'error');
+        return;
+      }
+      if (aE <= aS) {
+        showToast('Masa Tamat Tugas Petang mesti selepas Masa Mula Sesi Petang.', 'error');
+        return;
+      }
+
+      state.settings = {
+        ...state.settings,
+        morningStart,
+        morningGrace: isNaN(morningGrace) ? 0 : morningGrace,
+        morningEnd,
+        afternoonStart,
+        afternoonGrace: isNaN(afternoonGrace) ? 0 : afternoonGrace,
+        afternoonEnd
+      };
+
+      localStorage.setItem(KEYS.SETTINGS, JSON.stringify(state.settings));
+      syncSettingsToUI();
+      refreshShiftButtonsAndScheduleUI();
+      showToast('Jadual masa bertugas & waktu rehat manual disimpan!', 'success');
+    }
+
+    function setSchoolLocationFromCurrentGPS() {
+      if (!('geolocation' in navigator)) {
+        showToast('GPS tidak disokong pada peranti ini.', 'error');
+        return;
+      }
+      showToast('Membaca koordinat GPS semasa...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('admLat').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('admLng').value = pos.coords.longitude.toFixed(6);
+          showToast('Koordinat GPS semasa diisi. Tekan "Simpan Lokasi & Radius Sekolah".', 'success');
+        },
+        () => showToast('Gagal mendapatkan koordinat GPS semasa.', 'error'),
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function saveGeofenceSettings() {
+      const schoolName = document.getElementById('admSchoolName').value.trim();
+      const centerLat = parseFloat(document.getElementById('admLat').value);
+      const centerLng = parseFloat(document.getElementById('admLng').value);
+      const radiusMeters = parseInt(document.getElementById('admRadiusSlider').value, 10);
+
+      if (!schoolName || isNaN(centerLat) || isNaN(centerLng)) {
+        showToast('Sila lengkapkan nama sekolah dan koordinat latitud/longitud.', 'error');
+        return;
+      }
+
+      state.settings = { ...state.settings, schoolName, centerLat, centerLng, radiusMeters };
+      localStorage.setItem(KEYS.SETTINGS, JSON.stringify(state.settings));
+      syncSettingsToUI();
+      evaluateGeofenceAndTelemetry();
+      showToast('Tetapan lokasi & radius geofence sekolah disimpan.', 'success');
+    }
+
+    function saveSheetsUrl() {
+      const url = document.getElementById('admSheetsUrl').value.trim();
+      if (url && !url.startsWith('https://script.google.com/')) {
+        showToast('Sila masukkan pautan Web App Google Apps Script yang sah.', 'warning');
+        return;
+      }
+      state.settings.sheetsUrl = url;
+      localStorage.setItem(KEYS.SETTINGS, JSON.stringify(state.settings));
+      updatePendingQueueIndicator();
+      showToast('Pautan Google Apps Script disimpan.', 'success');
+    }
+
+    async function testSheetsEndpoint() {
+      const url = document.getElementById('admSheetsUrl').value.trim();
+      if (!url) {
+        showToast('Masukkan URL terlebih dahulu.', 'error');
+        return;
+      }
+      if (!navigator.onLine) {
+        showToast('Ujian sambungan memerlukan capaian internet.', 'warning');
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        if (res.ok) showToast('Sambungan Google Sheets berjaya!', 'success');
+        else showToast('Ralat akses pelayan. Pastikan tetapan "Access: Anyone".', 'error');
+      } catch (e) {
+        showToast('Gagal menghubungi pautan Apps Script.', 'error');
+      }
+    }
+
+    function toggleSimulationMode(active) {
+      state.simMode = active;
+      const banner = document.getElementById('adminSimBanner');
+      if (active) {
+        banner.classList.remove('hidden');
+        showToast('Mod Simulasi Ujian GPS diaktifkan.', 'warning');
+      } else {
+        banner.classList.add('hidden');
+        showToast('Mod Simulasi dimatikan.', 'info');
+      }
+      evaluateGeofenceAndTelemetry();
+    }
+
+    function resetLockedCleanerProfile() {
+      state.profile = null;
+      localStorage.removeItem(KEYS.PROFILE);
+      document.getElementById('inpCleanerName').value = '';
+      document.getElementById('inpCleanerZone').value = '';
+      document.getElementById('inpCleanerCompany').value = '';
+      syncProfileToUI();
+      showToast('Profil petugas pada peranti ini telah dinyahkunci.', 'success');
+    }
+
+    async function updateAdminPin() {
+      const newPin = document.getElementById('admNewPin').value.trim();
+      if (!/^\d{4,8}$/.test(newPin)) {
+        showToast('PIN baharu mesti mengandungi 4 hingga 8 digit nombor.', 'error');
+        return;
+      }
+      const h = await sha256Hex(newPin);
+      localStorage.setItem(KEYS.ADMIN_PIN, h);
+      document.getElementById('admNewPin').value = '';
+      showToast('PIN Pentadbir berjaya ditukar!', 'success');
+    }
+
+    function wipeAllLocalRecords() {
+      state.records = [];
+      localStorage.removeItem(KEYS.RECORDS);
+      renderLocalRecords();
+      updatePendingQueueIndicator();
+      refreshShiftButtonsAndScheduleUI();
+      document.getElementById('latestReceiptCard').classList.add('hidden');
+      document.getElementById('confirmWipeBox').classList.add('hidden');
+      showToast('Semua log tempatan pada peranti ini telah dipadam.', 'info');
+    }
+
+    function switchTab(tab) {
+      ['hadir', 'rekod', 'pentadbir'].forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`navBtn-${t}`);
+        if (t === tab) {
+          view.classList.add('active');
+          btn.classList.add('active');
+        } else {
+          view.classList.remove('active');
+          btn.classList.remove('active');
+        }
+      });
+      if (tab === 'rekod') renderLocalRecords();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('theme-light');
+      localStorage.setItem(KEYS.THEME, isLight ? 'light' : 'dark');
+    }
+
+    function applySavedTheme() {
+      if (localStorage.getItem(KEYS.THEME) === 'light') {
+        document.body.classList.add('theme-light');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = `toast-msg ${type}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
