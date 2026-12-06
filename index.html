@@ -1659,7 +1659,7 @@ function doGet(){
           `;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          navigator.serviceWorker.register(swUrl/sw.js).catch(() => {});
         }
       } catch (err) {}
     })();
