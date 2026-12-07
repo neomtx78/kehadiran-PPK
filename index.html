@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>GeoHadir Kebersihan Pro v3.0</title>
+  <title>GeoHadir Kebersihan Pro v3.1</title>
   <link rel="manifest" id="manifest-placeholder" />
-  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=fgK4GVzxTpxo8hmzOGwe92c2jEhnqnOr9kUT8_nO0oHYpPxHx3TgZ6Lu4nYLeFPpoqIjCQRr5gEr32EEFVNK05xf1-zexH9yOPw4GcfYHWnd5fad-e6XL9VQGRB5oqB447rVFwHBxaLfN-_fR3Ia3cBDrFM2FeSg3DmUF8fP5hSBui-l2o_V1U6xfANB-4Waqkfg0E6smm_gNT1xHBVhXuJsXY8UyQ_-YFZzJxbC1LDYRQgf1BZQO7wQ1p60LtyaHvlAUVp97xbKyK6WbjgkXw3cAcxx4V0Iv9bkvX7beGCAtNlBHcPeXJzislcdeRXq" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=T4pNIP_m5nk79piNLLkaCqQP0IebhXjvw9U38P0-CBwmnCvB0rkG2iFBZGFq2V81lBiM5FYMZNj8w-G23-ZaNL8U7OE-5nT8rnzoopgEU5-u7yy90vcpxIL4S1ZyGPOm25msUY5HkmRwjUecG_55Qgu7dj6KOzAAroKzgQF0TFokgYUmbe12IPfjybUvEJ7Clx22jRVgTsLoffK3pXZQtBjdz81pcFs5Ze4AmJrYCzB4QqtcPxvBzM9GhJVcRjq5qhGTQfAcVwnQsv3M2tf_yvywPPLngpN6VtfVQFoEnk3dTdq47EON2rV3i6coV6uj" charset="UTF-8"></script><style>
     :root {
       --bg: #0b1120;
       --surface: #111827;
@@ -303,7 +303,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
         <span>GeoHadir Kebersihan Pro</span>
       </div>
-      <div class="header-sub" id="hdr-school">SK Tandek • Offline & Anti-Spoofing v3.0</div>
+      <div class="header-sub" id="hdr-school">SK Tandek, Kota Marudu • Offline PWA v3.1</div>
     </div>
     <div style="text-align:right;">
       <span id="net-status" class="net-badge net-online">● ONLINE</span>
@@ -723,23 +723,25 @@
     let adminUnlocked = false;
 
     // Inline Web App Manifest
-    const manifestObj = {
-      name: "GeoHadir Kebersihan Pro",
-      short_name: "GeoHadir",
-      start_url: "./index.html",
-      display: "standalone",
-      background_color: "#0b1120",
-      theme_color: "#0f172a",
-      icons: [{
-        src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><path d="M96 28l60 22v46c0 44-60 72-60 72s-60-28-60-72V50l60-22z" fill="#10b981"/><circle cx="96" cy="92" r="20" fill="#0f172a"/></svg>'),
-        sizes: "192x192",
-        type: "image/svg+xml"
-      }]
-    };
-    document.getElementById("manifest-placeholder").setAttribute(
-      "href",
-      "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
-    );
+    try {
+      const manifestObj = {
+        name: "GeoHadir Kebersihan Pro",
+        short_name: "GeoHadir",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{
+          src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><path d="M96 28l60 22v46c0 44-60 72-60 72s-60-28-60-72V50l60-22z" fill="#10b981"/><circle cx="96" cy="92" r="20" fill="#0f172a"/></svg>'),
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }]
+      };
+      document.getElementById("manifest-placeholder").setAttribute(
+        "href",
+        "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
+      );
+    } catch (e) {}
 
     // Pendaftaran Service Worker Sebenar (./sw.js) untuk 100% Offline PWA
     if ("serviceWorker" in navigator) {
@@ -748,7 +750,7 @@
       });
     }
 
-    // Hash SHA-256 (dengan fallback deterministik jika konteks bukan HTTPS)
+    // Hash SHA-256 (dengan fallback deterministik)
     async function sha256Hex(str) {
       if (window.crypto && window.crypto.subtle) {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
@@ -774,10 +776,14 @@
       return id;
     }
 
-    async function getConfig() {
+    function getConfigSync() {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)); } catch (e) {}
-      const cfg = Object.assign({}, DEFAULT_CONFIG, saved || {});
+      return Object.assign({}, DEFAULT_CONFIG, saved || {});
+    }
+
+    async function getConfig() {
+      const cfg = getConfigSync();
       if (!cfg.adminPinHash) {
         cfg.adminPinHash = await sha256Hex(DEFAULT_MASTER_PIN);
         localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
@@ -840,44 +846,60 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // Pemantauan GPS Berterusan + Stealth Patrol
-    async function initGPS() {
+    // Pemantauan GPS Berterusan + Bacaan Pantas Awal
+    function initGPS() {
       if (!("geolocation" in navigator)) {
         document.getElementById("radar-status").textContent = "Peranti tidak menyokong GPS.";
         return;
       }
-      navigator.geolocation.watchPosition(
-        async (pos) => {
-          const coords = {
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-            accuracy: pos.coords.accuracy,
-            timestamp: pos.timestamp || Date.now()
-          };
-          if (isFirstGPSReading) {
-            isFirstGPSReading = false;
-            prevPos = coords;
-          } else {
-            prevPos = currentPos || coords;
-          }
-          currentPos = coords;
-          gpsSamples.push(coords);
-          if (gpsSamples.length > 6) gpsSamples.shift();
-          await updateRadarUI();
-          await runStealthGeofenceCheck();
-        },
-        (err) => {
+
+      const onPositionSuccess = async (pos) => {
+        const coords = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy,
+          timestamp: pos.timestamp || Date.now()
+        };
+        if (isFirstGPSReading) {
+          isFirstGPSReading = false;
+          prevPos = coords;
+        } else {
+          prevPos = currentPos || coords;
+        }
+        currentPos = coords;
+        gpsSamples.push(coords);
+        if (gpsSamples.length > 6) gpsSamples.shift();
+        updateRadarUI();
+        await runStealthGeofenceCheck();
+      };
+
+      const onPositionError = (err) => {
+        if (!currentPos) {
           document.getElementById("radar-status").textContent = "Akses GPS disekat atau isyarat lemah.";
-          document.getElementById("radar-detail").textContent = "Sila benarkan Lokasi Tepat (Precise Location) pada pelayar.";
-        },
-        { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
-      );
+          document.getElementById("radar-detail").textContent = "Benarkan Lokasi Tepat (Precise Location) & tekan Segar.";
+        }
+      };
+
+      // Bacaan segera (terima cache 10 saat supaya radar pantas keluar)
+      navigator.geolocation.getCurrentPosition(onPositionSuccess, onPositionError, {
+        enableHighAccuracy: true,
+        maximumAge: 10000,
+        timeout: 8000
+      });
+
+      // Pemantauan berterusan
+      navigator.geolocation.watchPosition(onPositionSuccess, onPositionError, {
+        enableHighAccuracy: true,
+        maximumAge: 3000,
+        timeout: 15000
+      });
     }
 
     function refreshGPS(notify = false) {
       if (!("geolocation" in navigator)) return;
+      if (notify) showToast("Mengemas kini isyarat satelit GPS...");
       navigator.geolocation.getCurrentPosition(
-        async (pos) => {
+        (pos) => {
           prevPos = currentPos || {
             lat: pos.coords.latitude,
             lng: pos.coords.longitude,
@@ -892,16 +914,16 @@
           };
           gpsSamples.push(currentPos);
           if (gpsSamples.length > 6) gpsSamples.shift();
-          await updateRadarUI();
+          updateRadarUI();
           if (notify) showToast("Bacaan GPS dikemas kini.");
         },
-        () => { if (notify) showToast("Gagal mengesan isyarat satelit GPS."); },
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 }
+        () => { if (notify) showToast("Gagal mengesan isyarat satelit GPS. Cuba di kawasan terbuka."); },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
     }
 
-    async function updateRadarUI() {
-      const cfg = await getConfig();
+    function updateRadarUI() {
+      const cfg = getConfigSync();
       const badge = document.getElementById("radar-badge");
       const status = document.getElementById("radar-status");
       const detail = document.getElementById("radar-detail");
@@ -929,9 +951,8 @@
     // Enjin Anti-Mock GPS 3 Lapisan
     async function verifyGPSIntegrity(isSimulation = false) {
       if (isSimulation) return { ok: true };
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
 
-      // Semak manipulasi jam mundur
       const nowTs = Date.now();
       const lastTs = Number(localStorage.getItem(STORAGE_KEYS.LAST_TS) || 0);
       if (lastTs && nowTs < lastTs - 120000) {
@@ -952,7 +973,7 @@
         return { ok: false, reason: `Ketepatan GPS luar biasa (±${Math.round(currentPos.accuracy)}m). Sila matikan VPN/Fake GPS atau bergerak ke kawasan terbuka.` };
       }
 
-      // Lakukan mikrosampel 3-titik pantas (2.2 saat)
+      // Mikrosampel 3-titik pantas (2.1 saat)
       const burst = [];
       for (let i = 0; i < 3; i++) {
         await new Promise(r => setTimeout(r, 700));
@@ -978,7 +999,6 @@
         }
       }
 
-      // Semakan lompatan teleportasi
       if (prevPos && currentPos.timestamp > prevPos.timestamp) {
         const dtSec = (currentPos.timestamp - prevPos.timestamp) / 1000;
         const jumpMeters = calcDistanceMeters(prevPos.lat, prevPos.lng, currentPos.lat, currentPos.lng);
@@ -1038,13 +1058,11 @@
       const check = await verifyGPSIntegrity(isSimulation);
       if (!check.ok) {
         if (btn) btn.disabled = false;
-        alert("SEKATAN KESELAMATAN GPS:
-
-" + check.reason);
+        alert("SEKATAN KESELAMATAN GPS:\n\n" + check.reason);
         return;
       }
 
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const tarikh = getTodayDateMY();
       const masa = getCurrentTimeStr();
       const deviceId = getDeviceId();
@@ -1149,13 +1167,11 @@
       showToast("Mengesahkan lokasi sekolah peranti penyelia...");
       const check = await verifyGPSIntegrity(false);
       if (!check.ok) {
-        alert("SEKATAN GEOFENCE KIOSK:
-
-" + check.reason);
+        alert("SEKATAN GEOFENCE KIOSK:\n\n" + check.reason);
         return;
       }
 
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const tarikh = getTodayDateMY();
       const masa = getCurrentTimeStr();
       const deviceId = getDeviceId() + "-KIOSK";
@@ -1195,22 +1211,18 @@
     async function runStealthGeofenceCheck() {
       const profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || "null");
       if (!profile || !currentPos) return;
-
-      // Hanya aktif jika ketepatan GPS bagus (<= 100m) bagi elak amaran palsu
       if (currentPos.accuracy > 100) return;
 
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const dist = Math.round(calcDistanceMeters(currentPos.lat, currentPos.lng, cfg.lat, cfg.lng));
       if (dist <= cfg.radius) return;
 
-      // Semak sama ada petugas sudah Check-In dan belum Check-Out dalam sesi aktif (bukan waktu rehat)
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
       const today = getTodayDateMY();
       const todayUserLogs = logs.filter(l => l.tarikh === today && l.stepIndex > 0);
       if (todayUserLogs.length === 0) return;
 
       const lastStep = Math.max(...todayUserLogs.map(l => l.stepIndex));
-      // Aktif hanya selepas Check-In Pagi (step 1) sebelum Rehat (step 2), ATAU selepas Check-In Petang (step 3) sebelum Tamat (step 4)
       const isCheckedInSession = (lastStep === 1 || lastStep === 3);
       if (!isCheckedInSession) return;
 
@@ -1220,7 +1232,6 @@
       const inAfternoonDuty = curMin >= timeToMinutes(cfg.petangStart) && curMin < timeToMinutes(cfg.petangEnd);
       if (!inMorningDuty && !inAfternoonDuty) return;
 
-      // Cooldown 10 minit (600,000 ms)
       const lastAlertTs = Number(localStorage.getItem(STORAGE_KEYS.STEALTH_COOLDOWN) || 0);
       if (Date.now() - lastAlertTs < 600000) return;
       localStorage.setItem(STORAGE_KEYS.STEALTH_COOLDOWN, String(Date.now()));
@@ -1270,7 +1281,7 @@
     }
 
     async function syncOfflineQueue(manual = false) {
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUEUE) || "[]");
       if (queue.length === 0) {
         if (manual) showToast("Semua rekod telah disegerakkan.");
@@ -1402,15 +1413,9 @@
         showToast("Tiada rekod hari ini untuk disalin.");
         return;
       }
-      let text = `*LAPORAN KEHADIRAN PETUGAS PEMBERSIHAN*
-Tarikh: ${today}
---------------------------------
-`;
+      let text = `*LAPORAN KEHADIRAN PETUGAS PEMBERSIHAN*\nTarikh: ${today}\n--------------------------------\n`;
       todayLogs.forEach((l, i) => {
-        text += `${i + 1}. *${l.nama}*
-   • ${l.jenis}: ${l.masa} (${l.status})
-   • Zon: ${l.kawasan} | Kod: ${l.hash}
-`;
+        text += `${i + 1}. *${l.nama}*\n   • ${l.jenis}: ${l.masa} (${l.status})\n   • Zon: ${l.kawasan} | Kod: ${l.hash}\n`;
       });
       navigator.clipboard.writeText(text).then(() => showToast("Laporan WhatsApp berjaya disalin!"));
     }
@@ -1420,8 +1425,7 @@ Tarikh: ${today}
       if (logs.length === 0) { showToast("Tiada rekod untuk dieksport."); return; }
       const headers = ["Tarikh", "Masa", "Nama", "Kawasan", "Syarikat", "Tindakan", "Status", "Jarak(m)", "Koordinat", "Mod", "DeviceID", "Hash"];
       const rows = logs.map(l => [l.tarikh, l.masa, l.nama, l.kawasan, l.syarikat, l.jenis, l.status, l.jarak, l.koordinat, l.modRangkaian, l.deviceId, l.hash]);
-      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1503,8 +1507,8 @@ Tarikh: ${today}
       }
 
       localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
-      await refreshScheduleDisplay();
-      await updateRadarUI();
+      refreshScheduleDisplay();
+      updateRadarUI();
       showToast("Semua tetapan pentadbir berjaya disimpan!");
     }
 
@@ -1521,7 +1525,7 @@ Tarikh: ${today}
     }
 
     async function fetchLiveMonitor() {
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const logsBox = document.getElementById("live-logs-container");
       const alertBox = document.getElementById("stealth-alerts-container");
       if (!cfg.scriptUrl) {
@@ -1575,21 +1579,21 @@ Tarikh: ${today}
       }
     }
 
-    async function refreshScheduleDisplay() {
-      const cfg = await getConfig();
-      document.getElementById("hdr-school").textContent = `${cfg.schoolName} • Offline PWA v3.0`;
+    function refreshScheduleDisplay() {
+      const cfg = getConfigSync();
+      document.getElementById("hdr-school").textContent = `${cfg.schoolName} • Offline PWA v3.1`;
       document.getElementById("disp-pagi").textContent = `${cfg.pagiStart} - ${cfg.pagiEnd}`;
       document.getElementById("disp-rehat").textContent = `${cfg.pagiEnd} - ${cfg.petangStart}`;
       document.getElementById("disp-petang").textContent = `${cfg.petangStart} - ${cfg.petangEnd}`;
     }
 
-    async function updateClockAndSession() {
+    function updateClockAndSession() {
       const now = new Date();
       document.getElementById("live-clock").textContent = getCurrentTimeStr();
       const days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
       document.getElementById("live-date").textContent = `${days[now.getDay()]}, ${getTodayDateMY()}`;
 
-      const cfg = await getConfig();
+      const cfg = getConfigSync();
       const curMin = now.getHours() * 60 + now.getMinutes();
       const pStart = timeToMinutes(cfg.pagiStart);
       const pEnd = timeToMinutes(cfg.pagiEnd);
@@ -1625,18 +1629,16 @@ Tarikh: ${today}
     window.addEventListener("online", updateNetworkBadge);
     window.addEventListener("offline", updateNetworkBadge);
 
-    // Mula Aplikasi
-    (async function boot() {
-      await getConfig();
-      await refreshScheduleDisplay();
-      renderProfileUI();
-      renderTodaySteps();
-      updateQueueBadge();
-      updateNetworkBadge();
-      updateClockAndSession();
-      setInterval(updateClockAndSession, 1000);
-      initGPS();
-    })();
+    // Mula Serta-Merta Tanpa Sekatan Async
+    updateClockAndSession();
+    setInterval(updateClockAndSession, 1000);
+    refreshScheduleDisplay();
+    renderProfileUI();
+    renderTodaySteps();
+    updateQueueBadge();
+    updateNetworkBadge();
+    initGPS();
+    getConfig();
   </script>
 </body>
 </html>
